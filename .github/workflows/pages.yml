@@ -15,14 +15,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 20
-      - run: npm install
-      - run: npm run build
+      # The site is plain files with no build step. Copy only what visitors
+      # need, so DESIGN.md, README.md and the workflow itself are not served.
+      - name: Collect site files
+        run: |
+          mkdir _site
+          cp -r index.html 404.html favicon.svg .nojekyll assets _site/
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: dist
+          path: _site
   deploy:
     needs: build
     runs-on: ubuntu-latest

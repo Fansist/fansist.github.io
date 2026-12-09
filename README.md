@@ -1,105 +1,43 @@
-<div align="center">
-  
-  <img src="https://github.com/DogeNetwork/dogeub/blob/main/public/logo.svg" width="322" />
-  <br />
+# fansist.github.io
 
-  [![ko-fi](https://ko-fi.com/img/githubbutton_sm.svg)](https://ko-fi.com/I3I81MF4CH) ![](https://dcbadge.limes.pink/api/server/https://discord.gg/unblocking?compact=true)
+Erez Ofer's portfolio: [Limud](https://limud.co), the
+[World History Visualization](https://www.youtube.com/@worldHistoryViz) channel,
+42 sample sites for San Diego businesses, and a game in progress.
 
-  
-</div>
+Live at **https://fansist.github.io**.
 
-# 
+## How it's built
 
-A versatile, "internet hub"; The point of this project is to eliminate the need to search multiple websites for different things by packing together tools, apps, as well as entertainment and private browsing, all in one place. This is particularly useful for people who are lazy and want a "hub" that includes everything that they need to enjoy the internet.
+Plain HTML, CSS and JavaScript with no build step and no dependencies.
 
+| File | What it holds |
+|---|---|
+| `index.html` | All the content. Everything is readable with JavaScript turned off. |
+| `assets/css/site.css` | Every style, including the fire palette and the type scale. |
+| `assets/js/site.js` | The effects: ember canvas, torch cursor, card tilt, typing line, counters, chart hover, timeline fuse, tabs, filters and the video player. |
+| `assets/fonts/` | Big Shoulders Display and Hanken Grotesk (SIL Open Font License), self-hosted. |
+| `assets/img/sites/` | Screenshots of the 42 sample sites. |
+| `DESIGN.md` | Why the site looks and moves the way it does. |
 
-Many of our tools, apps, entertainment, etc. is requested through our Discord community or added through pull requests. We recommend making PRs to help out and contribute!
+A **Pause fire** button in the top bar stops every moving effect, and the
+browser's reduced-motion setting turns them off from the start.
 
+## Updating the numbers
 
-> [!CAUTION]
-> Although this is an "internet hub", we do **not** include illegal, piracy, or copyright-infringing tools or apps.
+The view, subscriber and site counts are written into `index.html` by hand.
+Search for "as of" to find the dates they were last updated.
 
-> ⭐ Star this repository if you are forking it, or find it useful!
+## Running it locally
 
----
-
-### Development & Building
-
-dogeub can be easily deployed as a web application. Use the commands below to run it for production, or for developing.
-
-> [!WARNING]
-> This project will **not work on Vercel**. dogeub runs a custom Node server while Vercel only supports serverless functions & does not allow persistent Node servers.
-
-#### Production:
-```bash
-git clone https://github.com/xorynix/dogeub.git
-cd dogeub
-npm i
-npm run build
-node server.js
-```
-
-#### Development:
+Any static server works:
 
 ```bash
-git clone https://github.com/xorynix/dogeub.git
-cd dogeub
-npm i
-npm run dev
-```
----
-
-#### Deploying with Docker:
-
-```bash
-docker run -d \
-  --name dogeub \
-  --restart unless-stopped \
-  -p 3000:3000 \
-  -e NODE_ENV=production \
-  -e PORT=3000 \
-  ghcr.io/xorynix/dogeub:latest
+python3 -m http.server 8000
 ```
 
-> [!NOTE]
-> If accessing over a network instead of localhost, you will need to provide a valid SSL certificate (e.g., using a reverse proxy like Nginx or Caddy). This is required for the built-in service worker to function properly.
+Then open http://localhost:8000.
 
----
+## Deploying
 
-### Contributors / Developers
-
-[![Contributors](https://contrib.rocks/image?repo=xorynix/dogeub)](https://github.com/xorynix/dogeub/graphs/contributors)
-
-> Want to be on this list? Contribute to this project!
-
----
-
-
-
-
-## Star History
-
-<a href="https://www.star-history.com/?repos=xorynix%2Fdogeub&type=timeline&legend=top-left">
- <picture>
-   <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/chart?repos=xorynix/dogeub&type=timeline&theme=dark&legend=top-left" />
-   <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/chart?repos=xorynix/dogeub&type=timeline&legend=top-left" />
-   <img alt="Star History Chart" src="https://api.star-history.com/chart?repos=xorynix/dogeub&type=timeline&legend=top-left" />
- </picture>
-</a>
-
-
-
-
-Thanks to these libraries for making the project possible:
-
-- [MercuryWorkshop/wisp-server-node](https://github.com/MercuryWorkshop/wisp-server-node)
-- [MercuryWorkshop/scramjet](https://github.com/MercuryWorkshop/scramjet)
-- [titaniumnetwork-dev/Ultraviolet](https://github.com/titaniumnetwork-dev/Ultraviolet)
-- [lucide-icons/lucide](https://github.com/lucide-icons/lucide)
-- [pmndrs/zustand](https://github.com/pmndrs/zustand)
-- [Stuk/jszip](https://github.com/Stuk/jszip)
-  
-## License
-
-This project is licensed under the **AGPLv3** license.
-See the [LICENSE](LICENSE) file for more details.
+Pushing to `main` runs `.github/workflows/pages.yml`. It copies the site files
+into `_site` and publishes them to GitHub Pages.

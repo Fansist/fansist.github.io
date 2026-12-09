@@ -1,25 +1,349 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="" />
-    <meta name="viewport" content="initial-scale=1, width=device-width" />
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-HWLK0PZVBM"></script>
-    <script>
-      window.dataLayer = window.dataLayer || [];
-      function gtag(){dataLayer.push(arguments);}
-      gtag('js', new Date());
-      gtag('config', 'G-HWLK0PZVBM', { send_page_view: false });
-    </script>
-  </head>
-  <body>
-    <div id="root"></div>
-    <script type="module" src="/src/startup.jsx"></script>
-    <style>
-      body {
-        background-size: 24px 24px;
-        opacity: 1;
-      }
-    </style>
-  </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Erez Ofer</title>
+  <meta name="description" content="Erez Ofer: co-founder and CTO of Limud, maker of the World History Visualization channel, and builder of 42 sample sites for San Diego businesses.">
+  <meta name="theme-color" content="#120a06">
+  <meta name="color-scheme" content="dark">
+  <link rel="canonical" href="https://fansist.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://fansist.github.io/">
+  <meta property="og:title" content="Erez Ofer">
+  <meta property="og:description" content="Limud, World History Visualization, 42 sample sites, and a game in progress.">
+  <meta property="og:image" content="https://fansist.github.io/assets/img/og.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <script>document.documentElement.classList.add('js');</script>
+  <link rel="stylesheet" href="assets/css/site.css">
+  <script type="module" src="assets/js/site.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <canvas class="embers" aria-hidden="true"></canvas>
+  <canvas class="sparks" aria-hidden="true"></canvas>
+  <div class="cursor" aria-hidden="true"><span class="cursor-ring"></span><span class="cursor-dot"></span></div>
+
+  <header class="topbar">
+    <a class="wordmark" href="#top" translate="no">Erez Ofer</a>
+    <nav class="topnav" aria-label="Sections">
+      <ul>
+        <li><a href="#limud">Limud</a></li>
+        <li><a href="#channel">Channel</a></li>
+        <li><a href="#sites">Sites</a></li>
+        <li><a href="#timeline">2026</a></li>
+        <li><a href="https://github.com/Fansist" rel="me">GitHub</a></li>
+      </ul>
+    </nav>
+    <button class="fire-toggle" type="button" aria-pressed="false">
+      <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 2c1 3.5 5 5.8 5 11a5 5 0 0 1-10 0c0-2.4 1.1-4 2.4-5.2.2 1.6.9 2.7 2.1 3.2C11 8.2 11.2 5 12 2Z"/></svg>
+      <span class="fire-toggle-label">Pause fire</span>
+    </button>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top" aria-labelledby="hero-title">
+      <div class="heat" aria-hidden="true"><span></span><span></span><span></span></div>
+      <div class="wrap hero-inner">
+        <h1 class="hero-name" id="hero-title" aria-label="Erez Ofer" translate="no"><span class="hero-line" aria-hidden="true">Erez</span><span class="hero-line" aria-hidden="true">Ofer</span></h1>
+        <p class="hero-typed"><span class="typed-lead">I make</span> <span class="typed" aria-hidden="true">software that teaches each kid differently.</span><span class="visually-hidden">software that teaches each kid differently, maps of five thousand years of history, websites for businesses that don’t have one, and a game about a fire.</span></p>
+        <p class="hero-sum">Co-founder and CTO of Limud. I also run a history-map channel on YouTube and built 42 sample sites for San Diego businesses.</p>
+        <div class="hero-actions">
+          <a class="btn btn-hot" href="#limud">See the work</a>
+          <a class="btn btn-ghost" href="https://github.com/Fansist">GitHub profile</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="tally" aria-label="The numbers so far">
+      <div class="wrap">
+        <p class="tally-line">Since July, <strong class="num" data-count="332">332</strong> videos and <strong class="num" data-count="539577">539,577</strong> views on the channel.</p>
+        <p class="tally-line">Since February, <strong class="num" data-count="67">67</strong> Limud releases.</p>
+        <p class="tally-line">On October 4, <strong class="num" data-count="42">42</strong> websites went live.</p>
+        <p class="tally-note">Counts as of December 9, 2026.</p>
+      </div>
+    </section>
+
+    <section class="limud" id="limud" aria-labelledby="limud-title">
+      <div class="wrap limud-grid">
+        <div class="limud-copy">
+          <img class="limud-mark" src="assets/img/limud-mark.svg" alt="" width="72" height="72">
+          <h2 class="display" id="limud-title" data-cool translate="no">Limud</h2>
+          <p class="role">Co-founder and CTO, one of three founders.</p>
+          <p class="lead">An AI learning platform for K–12 schools and families. A teacher posts a chapter once, and Limud rewrites it for each student around how they learn and what they care about. The test stays the same for everyone.</p>
+          <a class="btn btn-hot" href="https://limud.co">Visit limud.co</a>
+        </div>
+
+        <div class="rewrite" data-rewrite>
+          <div class="rewrite-source">
+            <p class="rewrite-kicker">What the teacher uploads</p>
+            <p class="rewrite-chapter">The French Revolution</p>
+            <p class="rewrite-facts"><span>1789, the Bastille falls.</span> <span>1793, the Terror.</span> <span>1799, Napoleon takes power.</span></p>
+          </div>
+          <div class="rewrite-tabs" role="tablist" aria-label="What each student gets">
+            <button type="button" role="tab" id="tab-maya" aria-controls="panel-maya" aria-selected="true">Maya <span>draws comics</span></button>
+            <button type="button" role="tab" id="tab-diego" aria-controls="panel-diego" aria-selected="false" tabindex="-1">Diego <span>writes rap</span></button>
+            <button type="button" role="tab" id="tab-priya" aria-controls="panel-priya" aria-selected="false" tabindex="-1">Priya <span>loves cooking</span></button>
+          </div>
+          <div class="rewrite-panel comic" role="tabpanel" id="panel-maya" aria-labelledby="tab-maya" tabindex="0">
+            <ol class="comic-strip">
+              <li><span class="sfx">Krakoom!</span> 1789. A crowd breaks open the Bastille.</li>
+              <li><span class="sfx">Shhhk.</span> 1793. The Terror. Nobody is safe, not even its leaders.</li>
+              <li><span class="sfx">Ta-da.</span> 1799. Napoleon walks in and takes charge.</li>
+            </ol>
+          </div>
+          <div class="rewrite-panel lyrics" role="tabpanel" id="panel-diego" aria-labelledby="tab-diego" tabindex="0">
+            <p>Eighty-nine, the Bastille, the people break the gate,</p>
+            <p>Ninety-three, the Terror, the guillotine won’t wait,</p>
+            <p>Ninety-nine, Napoleon steps up and runs the state.</p>
+          </div>
+          <div class="rewrite-panel recipe" role="tabpanel" id="panel-priya" aria-labelledby="tab-priya" tabindex="0">
+            <ol>
+              <li><b>1789.</b> Crack the Bastille open. The people are the main ingredient.</li>
+              <li><b>1793.</b> Turn the heat all the way up. That’s the Terror. Watch it closely.</li>
+              <li><b>1799.</b> Napoleon takes the pan off the stove and plates it himself.</li>
+            </ol>
+          </div>
+          <p class="rewrite-foot">Same dates. Same test. Three ways in.</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <dl class="spec">
+          <div><dt>pages</dt><dd class="num">179</dd></div>
+          <div><dt>API routes</dt><dd class="num">286</dd></div>
+          <div><dt>data models</dt><dd class="num">150</dd></div>
+          <div><dt>test files</dt><dd class="num">693</dd></div>
+          <div><dt>one codebase</dt><dd>Web + Android</dd></div>
+        </dl>
+        <p class="stack">Built with Next.js, TypeScript, Prisma and PostgreSQL, with three.js for the 3D parts and Stripe for billing.</p>
+      </div>
+    </section>
+
+    <section class="channel" id="channel" aria-labelledby="channel-title">
+      <div class="wrap">
+        <div class="channel-head">
+          <h2 class="display" id="channel-title" data-cool>World History Visualization</h2>
+          <p class="role"><a href="https://www.youtube.com/@worldHistoryViz">@worldHistoryViz</a> on YouTube.</p>
+          <p class="lead">Animated maps of history: Europe every year since 2300&nbsp;BC, the Napoleonic Wars one day at a time, the rise of an empire in twenty seconds. I write the map renderers in Python. Borders come from datasets or traced published maps, and three sources have to agree before a date goes on screen.</p>
+        </div>
+
+        <figure class="growth" aria-labelledby="growth-title">
+          <div class="growth-head">
+            <p class="growth-title" id="growth-title">Total channel views, Jul 26 to Dec 9, 2026</p>
+            <p class="growth-sub">From zero to 539,577. Days with no recorded count are joined by a straight line.</p>
+          </div>
+          <svg viewBox="0 0 960 400" role="img" aria-labelledby="growth-title growth-desc">
+            <desc id="growth-desc">Total views rose from 0 on July 26 to 54,396 by July 31, about 147,000 by the end of August, 253,000 by the end of September, 429,000 by the end of October, 519,000 by the end of November and 539,577 on December 9.</desc>
+            <defs>
+              <linearGradient id="heatFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0" stop-color="#ff5a1f" stop-opacity="0.38"/>
+                <stop offset="1" stop-color="#d42a1b" stop-opacity="0"/>
+              </linearGradient>
+            </defs>
+            <g class="grid">
+            <line x1="72" x2="936" y1="348.0" y2="348.0"/>
+            <line x1="72" x2="936" y1="245.3" y2="245.3"/>
+            <line x1="72" x2="936" y1="142.7" y2="142.7"/>
+            <line x1="72" x2="936" y1="40.0" y2="40.0"/>
+            </g>
+            <g class="axis">
+            <text x="60" y="353.0" text-anchor="end">0</text>
+            <text x="60" y="250.3" text-anchor="end">200k</text>
+            <text x="60" y="147.7" text-anchor="end">400k</text>
+            <text x="60" y="45.0" text-anchor="end">600k</text>
+            <text x="110.1" y="384" text-anchor="middle">Aug</text>
+            <text x="307.1" y="384" text-anchor="middle">Sep</text>
+            <text x="497.6" y="384" text-anchor="middle">Oct</text>
+            <text x="694.6" y="384" text-anchor="middle">Nov</text>
+            <text x="885.2" y="384" text-anchor="middle">Dec</text>
+            </g>
+            <path class="area" d="M72.0,348.0 L97.4,340.8 L103.8,320.1 L110.1,320.1 L116.5,320.1 L129.2,306.9 L192.7,298.6 L205.4,296.5 L211.8,295.9 L218.1,294.8 L224.5,294.7 L230.8,294.5 L237.2,291.8 L243.5,289.9 L249.9,287.2 L256.2,286.2 L262.6,284.6 L268.9,282.4 L275.3,282.0 L281.6,278.9 L288.0,276.3 L294.4,274.2 L300.7,272.4 L307.1,272.1 L313.4,271.8 L319.8,271.7 L326.1,271.7 L332.5,271.6 L338.8,271.5 L345.2,271.4 L351.5,271.4 L357.9,271.4 L364.2,256.5 L370.6,250.6 L376.9,248.5 L383.3,247.0 L389.6,245.7 L396.0,245.1 L402.4,243.1 L408.7,241.0 L415.1,239.7 L421.4,237.8 L427.8,237.8 L434.1,237.8 L440.5,233.7 L446.8,232.3 L453.2,231.2 L459.5,229.4 L465.9,226.9 L472.2,225.2 L478.6,224.3 L484.9,221.0 L491.3,218.2 L497.6,215.1 L504.0,213.2 L510.4,210.4 L516.7,207.2 L523.1,204.0 L529.4,201.1 L535.8,198.4 L542.1,195.5 L548.5,192.7 L554.8,190.5 L561.2,184.4 L567.5,180.7 L573.9,176.1 L580.2,174.1 L586.6,170.0 L592.9,167.1 L599.3,163.8 L605.6,161.2 L612.0,159.2 L618.4,156.5 L624.7,155.3 L631.1,149.9 L637.4,148.4 L643.8,143.9 L650.1,141.8 L656.5,139.0 L662.8,137.9 L669.2,134.1 L675.5,132.1 L681.9,129.8 L688.2,127.9 L694.6,125.8 L700.9,124.4 L707.3,122.2 L713.6,120.3 L720.0,119.2 L726.4,116.6 L732.7,114.7 L739.1,111.4 L745.4,109.3 L751.8,108.2 L758.1,105.6 L764.5,104.2 L770.8,102.8 L777.2,100.6 L783.5,98.6 L789.9,96.4 L796.2,95.2 L802.6,94.3 L808.9,93.7 L815.3,93.2 L821.6,92.4 L828.0,91.7 L834.4,91.3 L840.7,90.5 L847.1,88.2 L853.4,86.4 L859.8,84.9 L866.1,83.7 L872.5,82.7 L878.8,81.4 L885.2,80.1 L891.5,78.9 L897.9,77.5 L904.2,76.6 L910.6,75.4 L916.9,74.4 L923.3,72.9 L929.6,71.4 L936.0,71.0 L936.0,348.0 L72.0,348.0 Z"/>
+            <path class="line" d="M72.0,348.0 L97.4,340.8 L103.8,320.1 L110.1,320.1 L116.5,320.1 L129.2,306.9 L192.7,298.6 L205.4,296.5 L211.8,295.9 L218.1,294.8 L224.5,294.7 L230.8,294.5 L237.2,291.8 L243.5,289.9 L249.9,287.2 L256.2,286.2 L262.6,284.6 L268.9,282.4 L275.3,282.0 L281.6,278.9 L288.0,276.3 L294.4,274.2 L300.7,272.4 L307.1,272.1 L313.4,271.8 L319.8,271.7 L326.1,271.7 L332.5,271.6 L338.8,271.5 L345.2,271.4 L351.5,271.4 L357.9,271.4 L364.2,256.5 L370.6,250.6 L376.9,248.5 L383.3,247.0 L389.6,245.7 L396.0,245.1 L402.4,243.1 L408.7,241.0 L415.1,239.7 L421.4,237.8 L427.8,237.8 L434.1,237.8 L440.5,233.7 L446.8,232.3 L453.2,231.2 L459.5,229.4 L465.9,226.9 L472.2,225.2 L478.6,224.3 L484.9,221.0 L491.3,218.2 L497.6,215.1 L504.0,213.2 L510.4,210.4 L516.7,207.2 L523.1,204.0 L529.4,201.1 L535.8,198.4 L542.1,195.5 L548.5,192.7 L554.8,190.5 L561.2,184.4 L567.5,180.7 L573.9,176.1 L580.2,174.1 L586.6,170.0 L592.9,167.1 L599.3,163.8 L605.6,161.2 L612.0,159.2 L618.4,156.5 L624.7,155.3 L631.1,149.9 L637.4,148.4 L643.8,143.9 L650.1,141.8 L656.5,139.0 L662.8,137.9 L669.2,134.1 L675.5,132.1 L681.9,129.8 L688.2,127.9 L694.6,125.8 L700.9,124.4 L707.3,122.2 L713.6,120.3 L720.0,119.2 L726.4,116.6 L732.7,114.7 L739.1,111.4 L745.4,109.3 L751.8,108.2 L758.1,105.6 L764.5,104.2 L770.8,102.8 L777.2,100.6 L783.5,98.6 L789.9,96.4 L796.2,95.2 L802.6,94.3 L808.9,93.7 L815.3,93.2 L821.6,92.4 L828.0,91.7 L834.4,91.3 L840.7,90.5 L847.1,88.2 L853.4,86.4 L859.8,84.9 L866.1,83.7 L872.5,82.7 L878.8,81.4 L885.2,80.1 L891.5,78.9 L897.9,77.5 L904.2,76.6 L910.6,75.4 L916.9,74.4 L923.3,72.9 L929.6,71.4 L936.0,71.0"/>
+            <g class="end">
+              <circle class="end-dot" cx="936.0" cy="71.0" r="5"/>
+              <text class="end-label" x="922.0" y="55.0" text-anchor="end">539,577 views</text>
+            </g>
+            <g class="hover" style="display:none" aria-hidden="true">
+              <line class="hover-line" x1="0" x2="0" y1="40" y2="348.0"/>
+              <circle class="hover-dot" cx="0" cy="0" r="5"/>
+            </g>
+            <rect class="plot-hit" x="72" y="40" width="864" height="308" fill="transparent"/>
+          </svg>
+          <div class="growth-tip" hidden></div>
+          <script type="application/json" id="views-data">[{"x":72.0,"y":348.0,"label":"Jul 26","views":0,"subs":7},{"x":97.4,"y":340.8,"label":"Jul 30","views":14077,"subs":36},{"x":103.8,"y":320.1,"label":"Jul 31","views":54396,"subs":45},{"x":110.1,"y":320.1,"label":"Aug 1","views":54396,"subs":53},{"x":116.5,"y":320.1,"label":"Aug 2","views":54396,"subs":55},{"x":129.2,"y":306.9,"label":"Aug 4","views":80031,"subs":61},{"x":192.7,"y":298.6,"label":"Aug 14","views":96317,"subs":74},{"x":205.4,"y":296.5,"label":"Aug 16","views":100370,"subs":75},{"x":211.8,"y":295.9,"label":"Aug 17","views":101403,"subs":76},{"x":218.1,"y":294.8,"label":"Aug 18","views":103655,"subs":77},{"x":224.5,"y":294.7,"label":"Aug 19","views":103832,"subs":77},{"x":230.8,"y":294.5,"label":"Aug 20","views":104146,"subs":77},{"x":237.2,"y":291.8,"label":"Aug 21","views":109457,"subs":81},{"x":243.5,"y":289.9,"label":"Aug 22","views":113166,"subs":86},{"x":249.9,"y":287.2,"label":"Aug 23","views":118485,"subs":90},{"x":256.2,"y":286.2,"label":"Aug 24","views":120389,"subs":92},{"x":262.6,"y":284.6,"label":"Aug 25","views":123562,"subs":93},{"x":268.9,"y":282.4,"label":"Aug 26","views":127853,"subs":97},{"x":275.3,"y":282.0,"label":"Aug 27","views":128595,"subs":98},{"x":281.6,"y":278.9,"label":"Aug 28","views":134596,"subs":104},{"x":288.0,"y":276.3,"label":"Aug 29","views":139736,"subs":109},{"x":294.4,"y":274.2,"label":"Aug 30","views":143685,"subs":109},{"x":300.7,"y":272.4,"label":"Aug 31","views":147361,"subs":111},{"x":307.1,"y":272.1,"label":"Sep 1","views":147810,"subs":112},{"x":313.4,"y":271.8,"label":"Sep 2","views":148376,"subs":113},{"x":319.8,"y":271.7,"label":"Sep 3","views":148648,"subs":116},{"x":326.1,"y":271.7,"label":"Sep 4","views":148648,"subs":118},{"x":332.5,"y":271.6,"label":"Sep 5","views":148876,"subs":120},{"x":338.8,"y":271.5,"label":"Sep 6","views":148985,"subs":120},{"x":345.2,"y":271.4,"label":"Sep 7","views":149169,"subs":124},{"x":351.5,"y":271.4,"label":"Sep 8","views":149215,"subs":125},{"x":357.9,"y":271.4,"label":"Sep 9","views":149215,"subs":125},{"x":364.2,"y":256.5,"label":"Sep 10","views":178246,"subs":128},{"x":370.6,"y":250.6,"label":"Sep 11","views":189834,"subs":127},{"x":376.9,"y":248.5,"label":"Sep 12","views":193878,"subs":128},{"x":383.3,"y":247.0,"label":"Sep 13","views":196848,"subs":130},{"x":389.6,"y":245.7,"label":"Sep 14","views":199263,"subs":133},{"x":396.0,"y":245.1,"label":"Sep 15","views":200524,"subs":134},{"x":402.4,"y":243.1,"label":"Sep 16","views":204272,"subs":135},{"x":408.7,"y":241.0,"label":"Sep 17","views":208492,"subs":135},{"x":415.1,"y":239.7,"label":"Sep 18","views":211022,"subs":140},{"x":421.4,"y":237.8,"label":"Sep 19","views":214687,"subs":141},{"x":427.8,"y":237.8,"label":"Sep 20","views":214580,"subs":137},{"x":434.1,"y":237.8,"label":"Sep 21","views":214580,"subs":143},{"x":440.5,"y":233.7,"label":"Sep 22","views":222661,"subs":145},{"x":446.8,"y":232.3,"label":"Sep 23","views":225402,"subs":147},{"x":453.2,"y":231.2,"label":"Sep 24","views":227531,"subs":151},{"x":459.5,"y":229.4,"label":"Sep 25","views":231000,"subs":155},{"x":465.9,"y":226.9,"label":"Sep 26","views":235987,"subs":161},{"x":472.2,"y":225.2,"label":"Sep 27","views":239217,"subs":162},{"x":478.6,"y":224.3,"label":"Sep 28","views":241040,"subs":165},{"x":484.9,"y":221.0,"label":"Sep 29","views":247456,"subs":167},{"x":491.3,"y":218.2,"label":"Sep 30","views":252942,"subs":171},{"x":497.6,"y":215.1,"label":"Oct 1","views":258944,"subs":177},{"x":504.0,"y":213.2,"label":"Oct 2","views":262670,"subs":183},{"x":510.4,"y":210.4,"label":"Oct 3","views":268035,"subs":192},{"x":516.7,"y":207.2,"label":"Oct 4","views":274334,"subs":209},{"x":523.1,"y":204.0,"label":"Oct 5","views":280459,"subs":224},{"x":529.4,"y":201.1,"label":"Oct 6","views":286178,"subs":227},{"x":535.8,"y":198.4,"label":"Oct 7","views":291470,"subs":232},{"x":542.1,"y":195.5,"label":"Oct 8","views":297011,"subs":241},{"x":548.5,"y":192.7,"label":"Oct 9","views":302587,"subs":249},{"x":554.8,"y":190.5,"label":"Oct 10","views":306837,"subs":258},{"x":561.2,"y":184.4,"label":"Oct 11","views":318618,"subs":267},{"x":567.5,"y":180.7,"label":"Oct 12","views":325829,"subs":272},{"x":573.9,"y":176.1,"label":"Oct 13","views":334811,"subs":280},{"x":580.2,"y":174.1,"label":"Oct 14","views":338737,"subs":287},{"x":586.6,"y":170.0,"label":"Oct 15","views":346689,"subs":295},{"x":592.9,"y":167.1,"label":"Oct 16","views":352462,"subs":301},{"x":599.3,"y":163.8,"label":"Oct 17","views":358920,"subs":306},{"x":605.6,"y":161.2,"label":"Oct 18","views":363969,"subs":314},{"x":612.0,"y":159.2,"label":"Oct 19","views":367775,"subs":314},{"x":618.4,"y":156.5,"label":"Oct 20","views":373016,"subs":319},{"x":624.7,"y":155.3,"label":"Oct 21","views":375352,"subs":324},{"x":631.1,"y":149.9,"label":"Oct 22","views":385953,"subs":323},{"x":637.4,"y":148.4,"label":"Oct 23","views":388767,"subs":326},{"x":643.8,"y":143.9,"label":"Oct 24","views":397579,"subs":328},{"x":650.1,"y":141.8,"label":"Oct 25","views":401752,"subs":337},{"x":656.5,"y":139.0,"label":"Oct 26","views":407081,"subs":344},{"x":662.8,"y":137.9,"label":"Oct 27","views":409382,"subs":348},{"x":669.2,"y":134.1,"label":"Oct 28","views":416746,"subs":351},{"x":675.5,"y":132.1,"label":"Oct 29","views":420499,"subs":356},{"x":681.9,"y":129.8,"label":"Oct 30","views":425039,"subs":360},{"x":688.2,"y":127.9,"label":"Oct 31","views":428827,"subs":361},{"x":694.6,"y":125.8,"label":"Nov 1","views":432861,"subs":363},{"x":700.9,"y":124.4,"label":"Nov 2","views":435491,"subs":364},{"x":707.3,"y":122.2,"label":"Nov 3","views":439812,"subs":367},{"x":713.6,"y":120.3,"label":"Nov 4","views":443625,"subs":371},{"x":720.0,"y":119.2,"label":"Nov 5","views":445695,"subs":373},{"x":726.4,"y":116.6,"label":"Nov 6","views":450872,"subs":374},{"x":732.7,"y":114.7,"label":"Nov 7","views":454491,"subs":375},{"x":739.1,"y":111.4,"label":"Nov 8","views":460934,"subs":379},{"x":745.4,"y":109.3,"label":"Nov 9","views":464957,"subs":380},{"x":751.8,"y":108.2,"label":"Nov 10","views":467203,"subs":382},{"x":758.1,"y":105.6,"label":"Nov 11","views":472292,"subs":384},{"x":764.5,"y":104.2,"label":"Nov 12","views":475006,"subs":384},{"x":770.8,"y":102.8,"label":"Nov 13","views":477694,"subs":387},{"x":777.2,"y":100.6,"label":"Nov 14","views":481889,"subs":392},{"x":783.5,"y":98.6,"label":"Nov 15","views":485794,"subs":398},{"x":789.9,"y":96.4,"label":"Nov 16","views":490112,"subs":399},{"x":796.2,"y":95.2,"label":"Nov 17","views":492374,"subs":400},{"x":802.6,"y":94.3,"label":"Nov 18","views":494259,"subs":401},{"x":808.9,"y":93.7,"label":"Nov 19","views":495406,"subs":403},{"x":815.3,"y":93.2,"label":"Nov 20","views":496385,"subs":404},{"x":821.6,"y":92.4,"label":"Nov 21","views":497961,"subs":406},{"x":828.0,"y":91.7,"label":"Nov 22","views":499350,"subs":405},{"x":834.4,"y":91.3,"label":"Nov 23","views":500016,"subs":405},{"x":840.7,"y":90.5,"label":"Nov 24","views":501686,"subs":408},{"x":847.1,"y":88.2,"label":"Nov 25","views":506123,"subs":412},{"x":853.4,"y":86.4,"label":"Nov 26","views":509686,"subs":419},{"x":859.8,"y":84.9,"label":"Nov 27","views":512546,"subs":422},{"x":866.1,"y":83.7,"label":"Nov 28","views":514811,"subs":424},{"x":872.5,"y":82.7,"label":"Nov 29","views":516809,"subs":426},{"x":878.8,"y":81.4,"label":"Nov 30","views":519304,"subs":431},{"x":885.2,"y":80.1,"label":"Dec 1","views":521975,"subs":435},{"x":891.5,"y":78.9,"label":"Dec 2","views":524243,"subs":441},{"x":897.9,"y":77.5,"label":"Dec 3","views":526940,"subs":442},{"x":904.2,"y":76.6,"label":"Dec 4","views":528720,"subs":445},{"x":910.6,"y":75.4,"label":"Dec 5","views":531111,"subs":447},{"x":916.9,"y":74.4,"label":"Dec 6","views":532962,"subs":451},{"x":923.3,"y":72.9,"label":"Dec 7","views":535955,"subs":458},{"x":929.6,"y":71.4,"label":"Dec 8","views":538741,"subs":461},{"x":936.0,"y":71.0,"label":"Dec 9","views":539577,"subs":461}]</script>
+          <details class="growth-table">
+            <summary>Show the numbers as a table</summary>
+            <table>
+              <thead><tr><th scope="col">Date</th><th scope="col">Total views</th><th scope="col">Subscribers</th></tr></thead>
+              <tbody>
+              <tr><td>Jul 26</td><td>0</td><td>7</td></tr>
+              <tr><td>Jul 31</td><td>54,396</td><td>45</td></tr>
+              <tr><td>Aug 31</td><td>147,361</td><td>111</td></tr>
+              <tr><td>Sep 30</td><td>252,942</td><td>171</td></tr>
+              <tr><td>Oct 31</td><td>428,827</td><td>361</td></tr>
+              <tr><td>Nov 30</td><td>519,304</td><td>431</td></tr>
+              <tr><td>Dec 9</td><td>539,577</td><td>461</td></tr>
+              </tbody>
+            </table>
+          </details>
+        </figure>
+
+        <div class="video-wall">
+          <a class="vid vid-feature" data-tilt data-video="RwbYoDddRoE" href="https://www.youtube.com/watch?v=RwbYoDddRoE">
+            <img src="https://i.ytimg.com/vi/RwbYoDddRoE/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+            <span class="vid-play" aria-hidden="true"></span>
+            <span class="vid-meta"><span class="vid-title">Europe, Year by Year: 2300 BC to 2024</span><span class="vid-stat"><span class="num">26,554</span> views, the channel’s most watched</span></span>
+          </a>
+          <a class="vid" data-tilt data-video="zRj9pOqYVsU" href="https://www.youtube.com/watch?v=zRj9pOqYVsU">
+            <img src="https://i.ytimg.com/vi/zRj9pOqYVsU/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+            <span class="vid-play" aria-hidden="true"></span>
+            <span class="vid-meta"><span class="vid-title">How Religion Spread Across the World, Every Year Since 1500 BC</span><span class="vid-stat"><span class="num">20,157</span> views</span></span>
+          </a>
+          <a class="vid" data-tilt data-video="ZnKAAtaUJWU" href="https://www.youtube.com/watch?v=ZnKAAtaUJWU">
+            <img src="https://i.ytimg.com/vi/ZnKAAtaUJWU/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+            <span class="vid-play" aria-hidden="true"></span>
+            <span class="vid-meta"><span class="vid-title">Asia, Year by Year: 3000 BC to 2024</span><span class="vid-stat"><span class="num">9,819</span> views</span></span>
+          </a>
+          <a class="vid" data-tilt data-video="UrSUKoDYAAw" href="https://www.youtube.com/watch?v=UrSUKoDYAAw">
+            <img src="https://i.ytimg.com/vi/UrSUKoDYAAw/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720">
+            <span class="vid-play" aria-hidden="true"></span>
+            <span class="vid-meta"><span class="vid-title">The Known World, Year by Year: 2000 BC to Today</span><span class="vid-stat"><span class="num">5,925</span> views</span></span>
+          </a>
+        </div>
+
+        <h3 class="shorts-title">The Shorts people watched most</h3>
+        <ul class="shorts">
+          <li><a class="vid vid-short" data-tilt data-video="vY_N2MHu7-s" data-short href="https://www.youtube.com/shorts/vY_N2MHu7-s"><img src="https://i.ytimg.com/vi/vY_N2MHu7-s/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="vid-play" aria-hidden="true"></span><span class="vid-meta"><span class="vid-title">The Rise of the British Empire</span><span class="vid-stat"><span class="num">20,001</span> views</span></span></a></li>
+          <li><a class="vid vid-short" data-tilt data-video="2j4qcxPr_98" data-short href="https://www.youtube.com/shorts/2j4qcxPr_98"><img src="https://i.ytimg.com/vi/2j4qcxPr_98/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="vid-play" aria-hidden="true"></span><span class="vid-meta"><span class="vid-title">The Rise of the Ottoman Empire</span><span class="vid-stat"><span class="num">10,083</span> views</span></span></a></li>
+          <li><a class="vid vid-short" data-tilt data-video="K_YxXeDRALY" data-short href="https://www.youtube.com/shorts/K_YxXeDRALY"><img src="https://i.ytimg.com/vi/K_YxXeDRALY/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="vid-play" aria-hidden="true"></span><span class="vid-meta"><span class="vid-title">The 30 largest empires in history</span><span class="vid-stat"><span class="num">8,311</span> views</span></span></a></li>
+          <li><a class="vid vid-short" data-tilt data-video="tsrEQFOz6jY" data-short href="https://www.youtube.com/shorts/tsrEQFOz6jY"><img src="https://i.ytimg.com/vi/tsrEQFOz6jY/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="vid-play" aria-hidden="true"></span><span class="vid-meta"><span class="vid-title">The 20 biggest countries by size</span><span class="vid-stat"><span class="num">4,571</span> views</span></span></a></li>
+          <li><a class="vid vid-short" data-tilt data-video="ZEGCO9a_U4E" data-short href="https://www.youtube.com/shorts/ZEGCO9a_U4E"><img src="https://i.ytimg.com/vi/ZEGCO9a_U4E/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="vid-play" aria-hidden="true"></span><span class="vid-meta"><span class="vid-title">How France became an empire</span><span class="vid-stat"><span class="num">4,078</span> views</span></span></a></li>
+          <li><a class="vid vid-short" data-tilt data-video="o6MwGkaBWhs" data-short href="https://www.youtube.com/shorts/o6MwGkaBWhs"><img src="https://i.ytimg.com/vi/o6MwGkaBWhs/maxresdefault.jpg" alt="" loading="lazy" width="1280" height="720"><span class="vid-play" aria-hidden="true"></span><span class="vid-meta"><span class="vid-title">The Rise of the Japanese Empire</span><span class="vid-stat"><span class="num">3,888</span> views</span></span></a></li>
+        </ul>
+        <p class="channel-cta"><a class="btn btn-hot" href="https://www.youtube.com/@worldHistoryViz">Watch the channel on YouTube</a> <span class="tally-note">View counts as of December 9, 2026.</span></p>
+      </div>
+    </section>
+
+    <section class="hearth" id="game" aria-labelledby="game-title">
+      <div class="wrap hearth-grid">
+        <div class="fireplace" aria-hidden="true">
+          <div class="fireplace-mouth">
+            <span class="flame f1"></span><span class="flame f2"></span><span class="flame f3"></span>
+            <span class="logs"></span>
+          </div>
+        </div>
+        <div class="hearth-copy">
+          <h2 class="display" id="game-title" data-cool translate="no">firePlaceGame</h2>
+          <p class="status"><span class="status-dot" aria-hidden="true"></span>In progress</p>
+          <p class="lead">A game I started on December 3, 2026. There’s nothing to play yet. When there is, the link goes right here.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="sites" id="sites" aria-labelledby="sites-title">
+      <div class="wrap">
+        <h2 class="display" id="sites-title" data-cool>42 websites nobody asked for</h2>
+        <p class="lead">I looked for San Diego businesses that had no website of their own and built each one a sample site. They’re practice and mockups: no business asked for its site, approved it, or paid for it.</p>
+        <div class="filters" role="group" aria-label="Filter by type of business">
+          <button type="button" class="chip" data-filter="all" aria-pressed="true">All <span class="num">42</span></button>
+          <button type="button" class="chip" data-filter="food" aria-pressed="false">Food <span class="num">7</span></button>
+          <button type="button" class="chip" data-filter="style" aria-pressed="false">Hair, nails and body <span class="num">11</span></button>
+          <button type="button" class="chip" data-filter="home" aria-pressed="false">Home and yard <span class="num">9</span></button>
+          <button type="button" class="chip" data-filter="cars" aria-pressed="false">Cars <span class="num">6</span></button>
+          <button type="button" class="chip" data-filter="gyms" aria-pressed="false">Gyms <span class="num">3</span></button>
+          <button type="button" class="chip" data-filter="other" aria-pressed="false">Everything else <span class="num">6</span></button>
+        </div>
+        <p class="filter-status" aria-live="polite">Showing all 42 sites.</p>
+        <ul class="site-grid">
+          <li data-kind="food"><a class="site-card" data-tilt href="https://fansist.github.io/6-grados-coffee/"><span class="site-shot"><img src="assets/img/sites/6-grados-coffee.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">6 Grados Coffee</span><span class="site-kind">Coffee shop, Paradise Hills</span></span></a></li>
+          <li data-kind="gyms"><a class="site-card" data-tilt href="https://fansist.github.io/619-boxing-gym/"><span class="site-shot"><img src="assets/img/sites/619-boxing-gym.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">619 Boxing Gym</span><span class="site-kind">Boxing gym, Business Center Ct, Otay Mesa</span></span></a></li>
+          <li data-kind="cars"><a class="site-card" data-tilt href="https://fansist.github.io/adams-import-car-specialist/"><span class="site-shot"><img src="assets/img/sites/adams-import-car-specialist.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Adams Import Car Specialist</span><span class="site-kind">European auto repair, Adams Ave, Normal Heights</span></span></a></li>
+          <li data-kind="food"><a class="site-card" data-tilt href="https://fansist.github.io/birrieria-and-taqueria-la-huasteca/"><span class="site-shot"><img src="assets/img/sites/birrieria-and-taqueria-la-huasteca.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Birrieria &amp; Taqueria La Huasteca</span><span class="site-kind">Birria taqueria, Turquoise St, North Pacific Beach</span></span></a></li>
+          <li data-kind="style"><a class="site-card" data-tilt href="https://fansist.github.io/blackwater-tattoo/"><span class="site-shot"><img src="assets/img/sites/blackwater-tattoo.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Blackwater Tattoo</span><span class="site-kind">Tattoo shop, Ocean Beach</span></span></a></li>
+          <li data-kind="cars"><a class="site-card" data-tilt href="https://fansist.github.io/car-diego-auto-repair/"><span class="site-shot"><img src="assets/img/sites/car-diego-auto-repair.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Car Diego Auto Repair</span><span class="site-kind">Auto repair and smog, Normal Heights</span></span></a></li>
+          <li data-kind="other"><a class="site-card" data-tilt href="https://fansist.github.io/charles-alteration-and-tailoring/"><span class="site-shot"><img src="assets/img/sites/charles-alteration-and-tailoring.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Charles Alteration &amp; Tailoring</span><span class="site-kind">Tailor and dry cleaner, Normal Heights</span></span></a></li>
+          <li data-kind="style"><a class="site-card" data-tilt href="https://fansist.github.io/clairemont-village-barber-shop/"><span class="site-shot"><img src="assets/img/sites/clairemont-village-barber-shop.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Clairemont Village Barber Shop</span><span class="site-kind">Barber shop, Clairemont Dr, Clairemont</span></span></a></li>
+          <li data-kind="home"><a class="site-card" data-tilt href="https://fansist.github.io/duane-moore-plumbing/"><span class="site-shot"><img src="assets/img/sites/duane-moore-plumbing.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Duane Moore Plumbing</span><span class="site-kind">Plumber, San Diego</span></span></a></li>
+          <li data-kind="home"><a class="site-card" data-tilt href="https://fansist.github.io/gardens-for-the-future/"><span class="site-shot"><img src="assets/img/sites/gardens-for-the-future.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Gardens for the Future</span><span class="site-kind">Native garden design, San Diego</span></span></a></li>
+          <li data-kind="other"><a class="site-card" data-tilt href="https://fansist.github.io/genesee-plaza-dry-cleaners/"><span class="site-shot"><img src="assets/img/sites/genesee-plaza-dry-cleaners.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Genesee Plaza Dry Cleaners</span><span class="site-kind">Dry cleaner, Genesee Ave, Clairemont / Kearny Mesa border</span></span></a></li>
+          <li data-kind="home"><a class="site-card" data-tilt href="https://fansist.github.io/gomez-landscape-services/"><span class="site-shot"><img src="assets/img/sites/gomez-landscape-services.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Gomez Landscape Services</span><span class="site-kind">Landscaping, San Diego</span></span></a></li>
+          <li data-kind="style"><a class="site-card" data-tilt href="https://fansist.github.io/hannah-sd-nails/"><span class="site-shot"><img src="assets/img/sites/hannah-sd-nails.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Hannah SD Nails</span><span class="site-kind">Nail art studio, 30th St, North Park</span></span></a></li>
+          <li data-kind="gyms"><a class="site-card" data-tilt href="https://fansist.github.io/kos-taekwondo/"><span class="site-shot"><img src="assets/img/sites/kos-taekwondo.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Ko&#x27;s Taekwondo</span><span class="site-kind">Taekwondo school, Egger Highlands / San Ysidro</span></span></a></li>
+          <li data-kind="style"><a class="site-card" data-tilt href="https://fansist.github.io/l-and-m-barber-shop/"><span class="site-shot"><img src="assets/img/sites/l-and-m-barber-shop.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">L&amp;M Barber Shop</span><span class="site-kind">Barber shop, Clairemont</span></span></a></li>
+          <li data-kind="food"><a class="site-card" data-tilt href="https://fansist.github.io/la-perla-cocina-mexicana/"><span class="site-shot"><img src="assets/img/sites/la-perla-cocina-mexicana.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">La Perla Cocina Mexicana</span><span class="site-kind">Taco shop, Pacific Beach, Point Loma, Kearny Mesa</span></span></a></li>
+          <li data-kind="food"><a class="site-card" data-tilt href="https://fansist.github.io/las-cuatro-milpas/"><span class="site-shot"><img src="assets/img/sites/las-cuatro-milpas.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Las Cuatro Milpas</span><span class="site-kind">Mexican restaurant, National Ave, Barrio Logan</span></span></a></li>
+          <li data-kind="home"><a class="site-card" data-tilt href="https://fansist.github.io/lg-construction/"><span class="site-shot"><img src="assets/img/sites/lg-construction.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">LG Construction</span><span class="site-kind">General contractor, San Diego</span></span></a></li>
+          <li data-kind="home"><a class="site-card" data-tilt href="https://fansist.github.io/marcos-maintenance/"><span class="site-shot"><img src="assets/img/sites/marcos-maintenance.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Marcos Maintenance</span><span class="site-kind">Yard maintenance, College Area</span></span></a></li>
+          <li data-kind="food"><a class="site-card" data-tilt href="https://fansist.github.io/mariscos-german/"><span class="site-shot"><img src="assets/img/sites/mariscos-german.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Mariscos German</span><span class="site-kind">Mariscos truck, Federal Blvd, Lincoln Park, Southeast San Diego</span></span></a></li>
+          <li data-kind="cars"><a class="site-card" data-tilt href="https://fansist.github.io/mobile-mechanic-services/"><span class="site-shot"><img src="assets/img/sites/mobile-mechanic-services.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Mobile Mechanic Services</span><span class="site-kind">Mobile mechanic, Mission Valley</span></span></a></li>
+          <li data-kind="cars"><a class="site-card" data-tilt href="https://fansist.github.io/mobile-miramar-auto-detailing/"><span class="site-shot"><img src="assets/img/sites/mobile-miramar-auto-detailing.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Mobile Miramar Auto Detailing</span><span class="site-kind">Car detailing, Miramar</span></span></a></li>
+          <li data-kind="other"><a class="site-card" data-tilt href="https://fansist.github.io/my-friends-flower-shop/"><span class="site-shot"><img src="assets/img/sites/my-friends-flower-shop.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">My Friend&#x27;s Flower Shop</span><span class="site-kind">Flower shop, Downtown</span></span></a></li>
+          <li data-kind="style"><a class="site-card" data-tilt href="https://fansist.github.io/north-park-nail-lounge/"><span class="site-shot"><img src="assets/img/sites/north-park-nail-lounge.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">North Park Nail Lounge</span><span class="site-kind">Nail salon, North Park</span></span></a></li>
+          <li data-kind="gyms"><a class="site-card" data-tilt href="https://fansist.github.io/otay-jungle-gym/"><span class="site-shot"><img src="assets/img/sites/otay-jungle-gym.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Otay Jungle Gym</span><span class="site-kind">Muay Thai boxing gym, Otay Mesa</span></span></a></li>
+          <li data-kind="food"><a class="site-card" data-tilt href="https://fansist.github.io/panaderia-la-buena/"><span class="site-shot"><img src="assets/img/sites/panaderia-la-buena.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Panaderia La Buena</span><span class="site-kind">Mexican bakery, Imperial Ave, San Diego</span></span></a></li>
+          <li data-kind="home"><a class="site-card" data-tilt href="https://fansist.github.io/paradise-palm-and-tree-trimming-service/"><span class="site-shot"><img src="assets/img/sites/paradise-palm-and-tree-trimming-service.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Paradise Palm &amp; Tree Trimming Service</span><span class="site-kind">Palm and tree trimming, El Cerrito / College Area</span></span></a></li>
+          <li data-kind="home"><a class="site-card" data-tilt href="https://fansist.github.io/parker-concrete/"><span class="site-shot"><img src="assets/img/sites/parker-concrete.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Parker Concrete</span><span class="site-kind">Concrete contractor, Scripps Ranch</span></span></a></li>
+          <li data-kind="other"><a class="site-card" data-tilt href="https://fansist.github.io/pawsitive-friends-mobile-dog-grooming/"><span class="site-shot"><img src="assets/img/sites/pawsitive-friends-mobile-dog-grooming.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Pawsitive Friends Mobile Dog Grooming</span><span class="site-kind">Mobile dog grooming, San Diego</span></span></a></li>
+          <li data-kind="home"><a class="site-card" data-tilt href="https://fansist.github.io/pb-hauling-and-junk-removal/"><span class="site-shot"><img src="assets/img/sites/pb-hauling-and-junk-removal.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">PB Hauling &amp; Junk Removal</span><span class="site-kind">Junk removal and hauling, City Heights</span></span></a></li>
+          <li data-kind="style"><a class="site-card" data-tilt href="https://fansist.github.io/raymonds-barber-shop/"><span class="site-shot"><img src="assets/img/sites/raymonds-barber-shop.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Raymond&#x27;s Barber Shop</span><span class="site-kind">Barber shop, North Park</span></span></a></li>
+          <li data-kind="home"><a class="site-card" data-tilt href="https://fansist.github.io/rooted-garden-services/"><span class="site-shot"><img src="assets/img/sites/rooted-garden-services.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Rooted Garden Services</span><span class="site-kind">Lawn care and irrigation, San Diego</span></span></a></li>
+          <li data-kind="style"><a class="site-card" data-tilt href="https://fansist.github.io/sakura-massage/"><span class="site-shot"><img src="assets/img/sites/sakura-massage.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Sakura Massage</span><span class="site-kind">Massage spa, Kearny Mesa</span></span></a></li>
+          <li data-kind="style"><a class="site-card" data-tilt href="https://fansist.github.io/salon-de-chi/"><span class="site-shot"><img src="assets/img/sites/salon-de-chi.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Salon de Chi</span><span class="site-kind">Hair salon, Black Mountain Rd, Rancho Peñasquitos</span></span></a></li>
+          <li data-kind="style"><a class="site-card" data-tilt href="https://fansist.github.io/sd-barber-shop/"><span class="site-shot"><img src="assets/img/sites/sd-barber-shop.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">SD Barber Shop</span><span class="site-kind">Barber shop, Clairemont Mesa Blvd, Kearny Mesa</span></span></a></li>
+          <li data-kind="cars"><a class="site-card" data-tilt href="https://fansist.github.io/splash-auto-detail/"><span class="site-shot"><img src="assets/img/sites/splash-auto-detail.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Splash Auto Detail</span><span class="site-kind">Car wash and detailing, District Pl, Eastlake, Chula Vista</span></span></a></li>
+          <li data-kind="style"><a class="site-card" data-tilt href="https://fansist.github.io/sunny-day-people-hair-salon/"><span class="site-shot"><img src="assets/img/sites/sunny-day-people-hair-salon.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Sunny Day People Hair Salon</span><span class="site-kind">Hair salon, Kearny Mesa / Convoy District</span></span></a></li>
+          <li data-kind="food"><a class="site-card" data-tilt href="https://fansist.github.io/tamales-brendas/"><span class="site-shot"><img src="assets/img/sites/tamales-brendas.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Tamales Brenda&#x27;s</span><span class="site-kind">Tamale stand, Logan Heights</span></span></a></li>
+          <li data-kind="style"><a class="site-card" data-tilt href="https://fansist.github.io/tiffany-hair/"><span class="site-shot"><img src="assets/img/sites/tiffany-hair.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Tiffany Hair</span><span class="site-kind">Hair salon, Clairemont Mesa Blvd, Kearny Mesa</span></span></a></li>
+          <li data-kind="cars"><a class="site-card" data-tilt href="https://fansist.github.io/value-auto-repair/"><span class="site-shot"><img src="assets/img/sites/value-auto-repair.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Value Auto Repair</span><span class="site-kind">Auto repair shop, National City</span></span></a></li>
+          <li data-kind="other"><a class="site-card" data-tilt href="https://fansist.github.io/with-flourish/"><span class="site-shot"><img src="assets/img/sites/with-flourish.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">With Flourish</span><span class="site-kind">Event florist, Ocean Beach / Point Loma</span></span></a></li>
+          <li data-kind="other"><a class="site-card" data-tilt href="https://fansist.github.io/yukos-dog-grooming/"><span class="site-shot"><img src="assets/img/sites/yukos-dog-grooming.webp" alt="" loading="lazy" width="800" height="500"></span><span class="site-text"><span class="site-name">Yuko&#x27;s Dog Grooming</span><span class="site-kind">Dog grooming salon, San Diego</span></span></a></li>
+        </ul>
+        <p class="sites-more"><a href="https://fansist.github.io/san-diego-portfolio/">Search all 42 in the directory</a></p>
+      </div>
+    </section>
+
+    <section class="timeline" id="timeline" aria-labelledby="timeline-title">
+      <div class="wrap">
+        <h2 class="display" id="timeline-title" data-cool>2026, in order</h2>
+        <ol class="fuse">
+          <li><time datetime="2026-02-26">Feb 26</time><p><strong>Limud 4.0 ships.</strong> The oldest release in its changelog.</p></li>
+          <li><time datetime="2026-05-19">May 19</time><p><strong>Limud Update 6.0.</strong> Per-product checkout, an owner console, and a round of security hardening.</p></li>
+          <li><time datetime="2026-07-26">Jul 26</time><p><strong>The channel starts its current run.</strong> Seven subscribers that day.</p></li>
+          <li><time datetime="2026-07-28">Jul 28</time><p><strong>“The Rise of the British Empire.”</strong> Twenty seconds long, now past 20,000 views.</p></li>
+          <li><time datetime="2026-09-04">Sep 4</time><p><strong>Limud 17.24.</strong> Teachers Plus, content language settings, and photo assignments.</p></li>
+          <li><time datetime="2026-09-26">Sep 26</time><p><strong>“Europe, Year by Year.”</strong> 4,300 years of borders in twelve minutes. The channel’s most watched video.</p></li>
+          <li><time datetime="2026-10-04">Oct 4</time><p><strong>42 sample sites go live.</strong> One for each San Diego business on the list.</p></li>
+          <li><time datetime="2026-10-17">Oct 17</time><p><strong>“Every Day: The Napoleonic Wars.”</strong> Twenty-three years on one map, one day at a time.</p></li>
+          <li><time datetime="2026-11-23">Nov 23</time><p><strong>“How Religion Spread Across the World.”</strong> 3,500 years, every year. Past 20,000 views in just over two weeks.</p></li>
+          <li><time datetime="2026-12-03">Dec 3</time><p><strong>firePlaceGame begins.</strong></p></li>
+          <li><time datetime="2026-12-09">Dec 9</time><p><strong>Today.</strong> 461 subscribers and 539,577 views on the channel.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <a class="footer-link" href="https://github.com/Fansist" rel="me">github.com/Fansist</a>
+      <p class="footer-note">Erez Ofer, 2026. This page is plain HTML, CSS and JavaScript. The fire is a canvas.</p>
+      <a class="footer-top" href="#top">Back to the top</a>
+    </div>
+  </footer>
+
+  <dialog class="player" aria-labelledby="player-title">
+    <div class="player-bar">
+      <p class="player-title" id="player-title">Video</p>
+      <a class="player-out" href="https://www.youtube.com/@worldHistoryViz">Open on YouTube</a>
+      <button class="player-close" type="button">Close</button>
+    </div>
+    <div class="player-frame"></div>
+  </dialog>
+</body>
 </html>

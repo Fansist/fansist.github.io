@@ -1,0 +1,84 @@
+# DESIGN.md: fansist.github.io
+
+The design record for Erez Ofer's portfolio. If the CSS drifts from this file, this file wins.
+
+## Discovery
+
+- **Artifact:** personal portfolio, one long page.
+- **Subject:** what Erez has built. Limud, the AI learning platform Erez co-founded and runs as CTO (one of three
+  founders). World History Visualization, the animated history-map channel Erez runs. 42 sample sites for San Diego
+  businesses that had none. firePlaceGame, a game in progress.
+- **Audience:** anyone checking out Erez's work: judges, collaborators, viewers, people Erez builds for.
+- **Single job:** show the work quickly and send people to it.
+- **Brief from Erez:** flashy, fire palette (orange, red, gold), animated gradient background, custom cursor
+  with a trail, 3D tilt and spotlight cards, scroll animations, a typing intro, stat counters, a timeline,
+  GitHub as the only contact. Run anti-slop passes without losing the flash.
+- **Adjectives:** hot, forged, restless, exact.
+- **Essence:** near the fire.
+
+## Decision sheet
+
+| Line | Decision |
+| :--- | :--- |
+| SUBJECT | A builder's portfolio: four things Erez made, shown with their real numbers. |
+| GROUND | A hearth and a forge: charcoal, embers, heat rising, metal cooling from red to white. Plus the vernacular of the work itself: year counters, changelog versions, map dates. |
+| PALETTE | `char #120a06` page ground, a committed brown-black (not a neutral `#111`). `soot #1d110a` and `ash #2a190f` are the two surface steps. `bone #f6e7d4` text. `smoke #c4a891` muted text. `blood #d42a1b`, `ember #ff5a1f` and `flame #ffb627` form the heat ramp, and `glow #ffe3a3` is its white-hot end. The ramp is used as a heat scale, never as decoration on its own. |
+| TYPE | Display: Big Shoulders Display, a condensed grotesque cut for signage and stamped metal, set very large. Text: Hanken Grotesk, with tabular numerals for every count. No monospace. |
+| SPACE | Inside components: 8, 12, 16, 24. Between sections: 128 to 176 (clamp). |
+| SHAPE | One radius, 4px, like a cut plate. Pills (999px) only for filter chips. Elevation by tonal step, no drop shadows. Heat shows as a radial fill inside a surface, never as a halo around it. |
+| MOTION | Eight moments: (1) name forged on load, (2) the typed line, (3) the ember field, (4) cursor sparks, (5) card tilt and heat, (6) headings cool from ember to bone on arrival, (7) counters and the views chart burn in, (8) the timeline fuse burns with scroll. Durations 120 to 900ms, ease-out. All of it stops under reduced motion and under the Pause fire button (WCAG 2.2.2). Content is never gated on an animation: everything is visible by default. |
+| SIGNATURE | The cursor is a torch. It throws sparks, heats whatever card it touches, and the timeline burns like a fuse as you scroll. |
+
+## Critique against the default
+
+- The default dark portfolio is a near-black page with one acid accent. Here the ground is a committed warm
+  charcoal and the accent is a four-step heat ramp with a meaning (hotter means more).
+- The default hero is a big name, a role line and two buttons. Here the name is forged in, and the line under it
+  is typed from what Erez actually makes.
+- The default stats band is big numbers over small labels. Here the counts live inside sentences.
+- The default project grid is identical cards. Here each project gets a different form. Limud gets an interactive
+  rewrite demo, the channel gets a views chart plus a video wall, the sites get a filterable plate grid, and the game gets a
+  hearth.
+
+## Accessibility floor
+
+Skip link, landmarks, one h1, visible focus (2px ember outline, 3px offset), `:active` on every control,
+44px targets, keyboard-operable tabs and dialog, alt text, `prefers-reduced-motion`, a visible pause control,
+4.5:1 text contrast on every ground.
+
+## Slop audit
+
+Run on December 9, 2026, against `index.html`, `404.html`, `assets/css/site.css` and `assets/js/site.js`.
+
+**Static checker** (`check.mjs` from ItsRealAJ/Anti-Slop-Frontend-Skill, `--strict`): 0 errors, 0 warnings,
+7 advisories.
+
+- Fixed: `layout-animation`. The cursor ring grew by animating `width`/`height`; it now uses `scale`.
+- Suppressed, with the reason on the line: `no-active-state` in `site.js`, which matched the `(hover: hover)`
+  media query string, not a hover style.
+- Left as is: 7 × `round-stat`, matching `100%` in CSS widths. There is no stat band of round numbers; every
+  count on the page is the real figure (332, 539,577, 67, 42, 179, 286, 150, 693).
+- One `deliberate-ignore colored-glow` in the CSS: the fuse spark is a light source, so its glow is honest.
+
+**Web Interface Guidelines** (vercel-labs/web-interface-guidelines). Fixed:
+
+- Curly quotes and apostrophes in all visible text.
+- `text-wrap: balance` on headings, `pretty` on body text.
+- `scroll-padding-top` so the sticky bar never covers an anchor target or a focused element (88px, 120px on
+  phones where the bar has two rows).
+- `touch-action: manipulation` on controls; `overscroll-behavior: contain` on the video dialog.
+- `translate="no"` on the brand names: Erez Ofer, Limud, firePlaceGame.
+- No layout reads inside the ember frame loop; the timeline fuse reads every position before writing; the site
+  filter forces one reflow per click instead of one per card.
+
+Declined, on purpose: Title Case (the page is sentence case throughout), "avoid first person" (it is a personal
+portfolio), and putting tab and filter state in the URL (nothing on the page is worth deep-linking that way).
+
+**Browser pass** (Playwright, desktop 1440×900, iPhone 13, reduced motion, JavaScript off):
+
+- No console errors or warnings.
+- No horizontal overflow on a phone; every control outside running text is at least 44px.
+- With JavaScript off, every heading, paragraph and list item is visible.
+- Reduced motion: no embers drawn, no custom cursor, no forging, a static typed line.
+- Fixed during the pass: the video dialog paints above every z-index, so the torch cursor sat under it with the
+  system cursor hidden. The system cursor now returns while the dialog is open.

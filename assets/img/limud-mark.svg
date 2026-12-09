@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" fill="none" role="img" aria-labelledby="limudMarkTitle">
+  <title id="limudMarkTitle">Limud</title>
+  <!--
+    The Limud mark. An open book whose right-hand page grows a branching,
+    neural-looking tree, with one sparkle in the gap between them: one lesson
+    becoming many. Stroke-based line art, authored at a 64 viewBox.
+      book      #1E51C9  (spine)
+      branches  gradient #1E51C9 -> #8A44C8 (branch), along the growth direction
+      sparkle   #C9459B  (spark), spent exactly once
+    Kept in sync with src/components/brand/LimudMark.tsx - same geometry.
+  -->
+  <defs>
+    <linearGradient id="limudBranch" x1="25" y1="36" x2="51" y2="12" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#1E51C9"/>
+      <stop offset="1" stop-color="#8A44C8"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(3.25 1.95)">
+    <!-- Open book: cover edge, left page, right page, fold -->
+    <g stroke="#1E51C9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M10 34.2C6.6 34.4 4.6 35.8 4.6 38.4L4.6 41.4C4.6 43.6 6.4 44.8 10 45"/>
+      <path d="M20 38.2C17.8 35.8 14.6 34.2 10 34.2L10 45C14.6 45 17.8 46.6 20 49.2"/>
+      <path d="M20 38.2C22.2 35.8 25.4 34.2 30 34.2L30 45C25.4 45 22.2 46.6 20 49.2"/>
+      <path d="M20 38.2L20 49.2"/>
+    </g>
+
+    <!-- Branches, growing out of the right page -->
+    <g stroke="url(#limudBranch)" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M25.2 35.4C28 32.4 31.2 29.2 33.6 25.6"/>
+      <path d="M33.6 25.6C33 21.8 32.2 17.8 31.6 13.8"/>
+      <path d="M33.6 25.6C36.8 25 39.8 24 42.6 21.6"/>
+      <path d="M32.7 20.4C30.4 19 28 17.8 25.4 17"/>
+      <path d="M42.6 21.6C43.8 18.2 44.8 14.6 45.4 10.8"/>
+      <path d="M42.6 21.6C46.4 20.6 50 19 53 16.4"/>
+    </g>
+
+    <!-- Rounded terminals -->
+    <g fill="url(#limudBranch)">
+      <circle cx="31.6" cy="13.8" r="1.9"/>
+      <circle cx="25.4" cy="17" r="1.9"/>
+      <circle cx="45.4" cy="10.8" r="1.9"/>
+      <circle cx="53" cy="16.4" r="1.9"/>
+    </g>
+
+    <!-- Sparkle -->
+    <path d="M39.8 27.5Q40.5 30.7 43.7 31.4Q40.5 32.1 39.8 35.3Q39.1 32.1 35.9 31.4Q39.1 30.7 39.8 27.5Z" fill="#C9459B"/>
+  </g>
+</svg>
