@@ -38,7 +38,7 @@ The design record for Erez Ofer's portfolio. If the CSS drifts from this file, t
 - The default stats band is big numbers over small labels. Here the counts live inside sentences.
 - The default project grid is identical cards. Here each project gets a different form. Limud gets an interactive
   rewrite demo, the channel gets a views chart plus a video wall, the sites get a filterable plate grid, and the game gets a
-  hearth.
+  screenshot gallery.
 
 ## Accessibility floor
 
@@ -82,3 +82,15 @@ portfolio), and putting tab and filter state in the URL (nothing on the page is 
 - Reduced motion: no embers drawn, no custom cursor, no forging, a static typed line.
 - Fixed during the pass: the video dialog paints above every z-index, so the torch cursor sat under it with the
   system cursor hidden. The system cursor now returns while the dialog is open.
+
+## Images
+
+Every picture on the page is real; none is a stock image or a mock-up of a product.
+
+- Video thumbnails: the channel's own YouTube thumbnails and Shorts covers, saved through vidIQ on
+  December 9, 2026 and served from this site, so nothing loads from YouTube until a video is played.
+- Build a Fire: the game's own store screenshots (`steam/store/screenshots/` on the
+  `claude/kind-mayer-a7cdam` branch of firePlaceGame).
+- Limud: the limud.co homepage as captured in the Limud repo (`docs/landing-v2-evidence/`), with the
+  browser's scrollbar cropped off.
+- The 42 sites: screenshots of each site taken for this page.

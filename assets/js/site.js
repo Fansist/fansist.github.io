@@ -522,10 +522,36 @@ function setupPlayer() {
     frame.replaceChildren(iframe);
     dialog.showModal();
   }));
-  document.querySelectorAll('.vid img').forEach((img) => img.addEventListener('error', () => {
-    const fallback = img.src.replace('maxresdefault', 'hqdefault');
-    if (fallback !== img.src) img.src = fallback;
-  }, { once: true }));
+}
+
+/* ---------- game screenshots ---------- */
+
+function setupGallery() {
+  const fig = document.querySelector('[data-gallery]');
+  if (!fig) return;
+  const main = fig.querySelector('.game-main');
+  const caption = fig.querySelector('.game-caption');
+  const buttons = [...fig.querySelectorAll('.game-thumbs button')];
+  let latest = 0;
+  buttons.forEach((btn) => btn.addEventListener('click', () => {
+    if (btn.getAttribute('aria-pressed') === 'true') return;
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+    caption.textContent = `${btn.dataset.caption}. Screenshots from the game.`;
+    const mine = ++latest;
+    const next = new Image();
+    next.src = btn.dataset.full;
+    // Swap only once the new picture is decoded, and only if no later click replaced it.
+    const show = () => {
+      if (mine !== latest) return;
+      main.src = next.src;
+      main.alt = btn.dataset.alt;
+      main.classList.remove('is-swapping');
+    };
+    const ready = next.decode().catch(() => {});
+    if (!state.motionOK) { ready.then(show); return; }
+    main.classList.add('is-swapping');
+    Promise.all([ready, new Promise((res) => { setTimeout(res, 200); })]).then(show);
+  }));
 }
 
 /* ---------- top bar ---------- */
@@ -537,7 +563,7 @@ function setupTopbar() {
   update();
 }
 
-const steps = [setupFireToggle, setupForge, setupCooling, setupTyping, setupEmbers, setupCursor, setupTilt, setupCounters, setupChart, setupFuse, setupTabs, setupFilters, setupPlayer, setupTopbar];
+const steps = [setupFireToggle, setupForge, setupCooling, setupTyping, setupEmbers, setupCursor, setupTilt, setupCounters, setupChart, setupFuse, setupTabs, setupFilters, setupGallery, setupPlayer, setupTopbar];
 steps.forEach((fn) => {
   try { fn(); } catch (err) { console.error(`${fn.name} failed`, err); }
 });

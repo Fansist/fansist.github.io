@@ -17,6 +17,8 @@ Plain HTML, CSS and JavaScript with no build step and no dependencies.
 | `assets/js/site.js` | The effects: ember canvas, torch cursor, card tilt, typing line, counters, chart hover, timeline fuse, tabs, filters and the video player. |
 | `assets/fonts/` | Big Shoulders Display and Hanken Grotesk (SIL Open Font License), self-hosted. |
 | `assets/img/sites/` | Screenshots of the 42 sample sites. |
+| `assets/img/videos/` | The channel's YouTube thumbnails, served from here. |
+| `assets/img/game/`, `assets/img/limud/` | Screenshots of Build a Fire and of limud.co. |
 | `DESIGN.md` | Why the site looks and moves the way it does. |
 
 A **Pause fire** button in the top bar stops every moving effect, and the
