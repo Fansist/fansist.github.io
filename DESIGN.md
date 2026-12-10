@@ -92,8 +92,10 @@ Every picture on the page is real; none is a stock image or a mock-up of a produ
   December 9, 2026 and served from this site, so nothing loads from YouTube until a video is played.
 - Build a Fire: the game's own store screenshots (`steam/store/screenshots/` on the
   `claude/kind-mayer-a7cdam` branch of firePlaceGame).
-- Limud: the limud.co homepage as captured in the Limud repo (`docs/landing-v2-evidence/`), with the
-  browser's scrollbar cropped off.
+- Limud: captured from the live limud.co on December 10, 2026. The homepage on a laptop and a phone,
+  and three screens from limud.co's public demo (limud.co/demo, the Ofer Academy accounts): the
+  teacher's materials page, a teacher's student file and the parent dashboard. Only the orange
+  "You're viewing a demo" banner is cropped off. All the data in them is the demo's.
 - The 42 sites: screenshots of each site taken for this page.
 
 ## The hero fire and the easter egg

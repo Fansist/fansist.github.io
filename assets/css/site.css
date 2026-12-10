@@ -405,7 +405,27 @@ html.js .rewrite-panel.is-entering { animation: panel-in var(--mid) var(--ease);
 /* A phone is a physical object, so it keeps a phone's corner radius. */
 .phone { position: absolute; right: 0; bottom: 0; width: 21%; border: 7px solid #0b0604; border-radius: 26px; overflow: hidden; background: #0b0604; }
 .phone img { width: 100%; border-radius: 19px; }
-.limud-shots figcaption { margin-top: var(--s-2); color: var(--smoke); font-size: var(--t-0); }
+/* Stops short of the phone, which overlaps the bottom right corner. */
+.limud-shots figcaption { margin-top: var(--s-2); color: var(--smoke); font-size: var(--t-0); max-width: 62%; }
+.app-shot-link { display: block; }
+.app-shot-link:focus-visible { outline-offset: -3px; }
+.limud-app { margin: clamp(56px, 7vw, 96px) 0 0; }
+/* Without JavaScript the tabs could not switch anything, so they stay hidden and the first screen shows. */
+.app-tabs { display: none; flex-wrap: wrap; gap: var(--s-1); margin-bottom: var(--s-3); }
+html.js .app-tabs { display: flex; }
+.app-tabs button {
+  min-height: 44px; padding: var(--s-1) var(--s-3);
+  border: 1.5px solid var(--cinder); border-radius: var(--radius);
+  background: var(--soot); color: var(--bone);
+  font: 600 0.9375rem/1.2 var(--text); cursor: pointer;
+  transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease), color var(--fast) var(--ease);
+}
+.app-tabs button:hover { border-color: var(--ember); color: var(--flame); }
+.app-tabs button:active { background: var(--ash); }
+.app-tabs button[aria-pressed="true"] { background: var(--ember); border-color: var(--ember); color: var(--char); }
+.limud-app [data-gallery-main] { transition: opacity 200ms var(--ease); }
+.limud-app [data-gallery-main].is-swapping { opacity: 0; }
+.limud-app figcaption { margin-top: var(--s-2); color: var(--smoke); font-size: var(--t-0); max-width: 70ch; }
 .spec {
   display: grid; grid-template-columns: repeat(5, minmax(0, 1fr));
   margin-top: clamp(64px, 8vw, 112px);

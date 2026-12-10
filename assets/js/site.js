@@ -532,34 +532,39 @@ function setupPlayer() {
   }));
 }
 
-/* ---------- game screenshots ---------- */
+/* ---------- screenshot galleries (the game, and inside Limud) ---------- */
 
 function setupGallery() {
-  const fig = document.querySelector('[data-gallery]');
-  if (!fig) return;
-  const main = fig.querySelector('.game-main');
-  const caption = fig.querySelector('.game-caption');
-  const buttons = [...fig.querySelectorAll('.game-thumbs button')];
-  let latest = 0;
-  buttons.forEach((btn) => btn.addEventListener('click', () => {
-    if (btn.getAttribute('aria-pressed') === 'true') return;
-    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-    caption.textContent = `${btn.dataset.caption}. Screenshots from the game.`;
-    const mine = ++latest;
-    const next = new Image();
-    next.src = btn.dataset.full;
-    // Swap only once the new picture is decoded, and only if no later click replaced it.
-    const show = () => {
-      if (mine !== latest) return;
-      main.src = next.src;
-      main.alt = btn.dataset.alt;
-      main.classList.remove('is-swapping');
-    };
-    const ready = next.decode().catch(() => {});
-    if (!state.motionOK) { ready.then(show); return; }
-    main.classList.add('is-swapping');
-    Promise.all([ready, new Promise((res) => { setTimeout(res, 200); })]).then(show);
-  }));
+  document.querySelectorAll('[data-gallery]').forEach((fig) => {
+    const main = fig.querySelector('[data-gallery-main]');
+    const caption = fig.querySelector('[data-gallery-caption]');
+    const url = fig.querySelector('.browser-url');
+    const link = fig.querySelector('[data-gallery-link]');
+    const suffix = fig.dataset.gallerySuffix || '';
+    const buttons = [...fig.querySelectorAll('[data-gallery-thumbs] button')];
+    let latest = 0;
+    buttons.forEach((btn) => btn.addEventListener('click', () => {
+      if (btn.getAttribute('aria-pressed') === 'true') return;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      caption.textContent = `${btn.dataset.caption}${suffix}`;
+      if (url && btn.dataset.url) url.textContent = btn.dataset.url;
+      if (link) link.href = btn.dataset.full;
+      const mine = ++latest;
+      const next = new Image();
+      next.src = btn.dataset.full;
+      // Swap only once the new picture is decoded, and only if no later click replaced it.
+      const show = () => {
+        if (mine !== latest) return;
+        main.src = next.src;
+        main.alt = btn.dataset.alt;
+        main.classList.remove('is-swapping');
+      };
+      const ready = next.decode().catch(() => {});
+      if (!state.motionOK) { ready.then(show); return; }
+      main.classList.add('is-swapping');
+      Promise.all([ready, new Promise((res) => { setTimeout(res, 200); })]).then(show);
+    }));
+  });
 }
 
 /* ---------- the hero fire (WebGL 2, loaded only where it runs) ---------- */
