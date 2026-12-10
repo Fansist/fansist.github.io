@@ -283,6 +283,31 @@ html.js .hero-name.forging .ch { animation: forge 1100ms var(--ease) both; anima
   animation: caret 900ms steps(1) infinite;
 }
 @keyframes caret { 50% { opacity: 0; } }
+/* Beside the name from 481px up (checked to 1440px); on phones the name fills the width, so the photo moves above it. */
+.hero-inner { position: relative; }
+.hero-portrait {
+  position: absolute; right: 0; top: 0;
+  width: clamp(84px, 23vw, 320px);
+  margin: 0;
+  border-radius: var(--radius);
+}
+.hero-portrait img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: var(--radius); }
+.hero-portrait::before {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  translate: -14px 14px;
+  border: 2px solid var(--ember); border-radius: var(--radius);
+}
+/* Develops from heat-tinted to true colour once. A filter, never opacity, so the photo is always visible. */
+html.js .hero-portrait img { animation: develop 1600ms var(--ease) 400ms both; }
+@keyframes develop {
+  from { filter: sepia(1) saturate(2.6) hue-rotate(-18deg) brightness(1.15) contrast(1.15); }
+  to { filter: none; }
+}
+@media (max-width: 480px) {
+  .hero-inner { display: flex; flex-direction: column; }
+  .hero-portrait { position: relative; order: -1; width: 136px; margin-bottom: var(--s-5); }
+  .hero-portrait::before { translate: 12px 12px; }
+}
 .hero-sum { margin-top: var(--s-4); max-width: 46ch; color: var(--bone); font-size: var(--t-1); }
 .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-2); margin-top: var(--s-5); }
 

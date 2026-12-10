@@ -87,6 +87,7 @@ portfolio), and putting tab and filter state in the URL (nothing on the page is 
 
 Every picture on the page is real; none is a stock image or a mock-up of a product.
 
+- Portrait: the photo from the limud.co team page (`public/team/erez-ofer.jpg` in the Limud repo).
 - Video thumbnails: the channel's own YouTube thumbnails and Shorts covers, saved through vidIQ on
   December 9, 2026 and served from this site, so nothing loads from YouTube until a video is played.
 - Build a Fire: the game's own store screenshots (`steam/store/screenshots/` on the
