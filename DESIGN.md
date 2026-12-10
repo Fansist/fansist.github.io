@@ -95,3 +95,20 @@ Every picture on the page is real; none is a stock image or a mock-up of a produ
 - Limud: the limud.co homepage as captured in the Limud repo (`docs/landing-v2-evidence/`), with the
   browser's scrollbar cropped off.
 - The 42 sites: screenshots of each site taken for this page.
+
+## The hero fire and the easter egg
+
+- The fire is a ray-marched volume in plain WebGL 2 (`assets/js/fire.js`), not three.js: a few
+  kilobytes instead of six hundred. Noise is stretched upward so it grows into tongues, coloured with
+  the same heat ramp as the rest of the page. It renders at half resolution and drops further if
+  frames run long. It leans toward the cursor (capped so it never sweeps across the words) and flares
+  on a click.
+- It stops when Pause fire is pressed, when the hero scrolls away, or when the tab is hidden. Under
+  reduced motion it draws one still frame. Without WebGL 2 the CSS heat glow stays.
+- The words keep their contrast: a pool of smoke sits under them on wide screens, and the outline
+  button has a solid ground. Measured over the moving fire, with the flames leaning toward the words,
+  at 390, 1024 and 1440 px: every text element is 7:1 or better.
+- Easter egg: typing `fire`, or five taps on the name, sets the page ablaze for four seconds (a
+  full-width fire, an ember burst, hot headings, sparks) and says so in a toast and a status message.
+  Paused or reduced motion: it explains instead of moving. No flashing: nothing changes faster than
+  the flames already do.

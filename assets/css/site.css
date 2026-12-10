@@ -173,7 +173,8 @@ html.has-cursor:has(.player[open]) .cursor { display: none; }
 .btn-hot { background: var(--ember); color: var(--char); }
 .btn-hot:hover { background: var(--flame); color: var(--char); }
 .btn-hot:active { background: var(--glow); color: var(--char); }
-.btn-ghost { border-color: var(--smoke); color: var(--bone); }
+/* Solid, not see-through: on phones this button sits on the flames. */
+.btn-ghost { border-color: var(--smoke); color: var(--bone); background: var(--char); }
 .btn-ghost:hover { border-color: var(--flame); color: var(--flame); }
 .btn-ghost:active { background: var(--ash); }
 
@@ -234,6 +235,8 @@ html.has-cursor:has(.player[open]) .cursor { display: none; }
   padding: 140px 0 clamp(64px, 10vh, 120px);
   overflow: hidden;
   isolation: isolate;
+  /* The hero is its own blending group, so it needs its own ground for the fire to "screen" against. */
+  background: var(--char);
 }
 .heat { position: absolute; inset: auto -10% -30% -10%; height: 85%; z-index: -1; filter: blur(70px); opacity: 0.85; }
 .heat span { position: absolute; bottom: 0; border-radius: 50%; mix-blend-mode: screen; }
@@ -244,6 +247,17 @@ html.has-cursor:has(.player[open]) .cursor { display: none; }
 @keyframes drift-b { to { transform: translate(-14%, -6%) scale(0.9); } }
 @keyframes drift-c { to { transform: translate(-20%, -16%) scale(1.25); } }
 html.paused .heat span { animation-play-state: paused; }
+/* The WebGL fire burns along the bottom of the hero, mostly to the right, away from the words. */
+.fire-gl { position: absolute; left: 0; bottom: 0; width: 100%; height: 72%; z-index: -1; mix-blend-mode: screen; pointer-events: none; }
+.hero.has-gl-fire .heat { opacity: 0.4; }
+/* A pool of smoke under the words, so the fire never takes their contrast (measured to 4.5:1 or better). */
+@media (min-width: 761px) {
+  .hero::after {
+    content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+    background: radial-gradient(ellipse 58% 50% at 24% 86%, rgb(18 10 6 / 0.82), rgb(18 10 6 / 0.5) 55%, transparent 80%);
+  }
+}
+@media (max-width: 760px) { .fire-gl { height: 42%; } }
 
 .hero-name {
   font-family: var(--display);
@@ -633,6 +647,27 @@ html:not(.js) .fuse li p { color: var(--bone); }
 .player-frame { aspect-ratio: 16 / 9; background: #000; }
 .player.is-short .player-frame { aspect-ratio: 9 / 16; max-height: 78vh; margin-inline: auto; }
 .player-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+
+/* ---------- easter egg ---------- */
+
+.blaze-gl {
+  position: fixed; left: 0; bottom: 0; width: 100%; height: 58vh; z-index: 55;
+  mix-blend-mode: screen; pointer-events: none;
+  opacity: 0; transition: opacity 600ms var(--ease);
+}
+.blaze-gl.is-lit { opacity: 1; }
+.blaze-toast {
+  position: fixed; left: 50%; bottom: clamp(24px, 6vh, 56px); z-index: 80;
+  translate: -50% 16px; opacity: 0; pointer-events: none;
+  padding: var(--s-2) var(--s-4); border-radius: var(--radius);
+  background: var(--char); color: var(--flame);
+  font: 900 clamp(1.5rem, 4vw, 2.25rem)/1.1 var(--display); text-transform: uppercase; text-align: center;
+  transition: opacity var(--mid) var(--ease), translate var(--mid) var(--ease);
+  max-width: min(90vw, 34ch);
+}
+.blaze-toast.is-shown { opacity: 1; translate: -50% 0; }
+/* The forge animation keeps its last frame (fill: both), which would win over this colour, so it steps aside. */
+html.ablaze .hero-name .ch { animation: none; color: var(--flame); transition: color 300ms var(--ease); }
 
 /* ---------- 404 ---------- */
 

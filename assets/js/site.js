@@ -17,6 +17,8 @@ const isLive = () => state.motionOK && !state.paused && !document.hidden;
 const listeners = new Set();
 const onFireChange = (fn) => listeners.add(fn);
 const announce = () => listeners.forEach((fn) => fn());
+// Effects register here so the easter egg can call them; each is a no-op until set up.
+const fx = { emberBurst: () => {}, sparkBurst: () => {}, heroFire: null, createFire: null };
 
 /* ---------- pause control (WCAG 2.2.2) ---------- */
 
@@ -95,6 +97,11 @@ function setupEmbers() {
     return Math.round(base * (0.25 + 0.75 * nearHero));
   };
   for (let i = 0; i < target(); i += 1) embers.push(spawn(true));
+  fx.emberBurst = (count) => {
+    for (let i = 0; i < count; i += 1) {
+      embers.push({ ...spawn(false), y: h + Math.random() * 60, vy: 90 + Math.random() * 230, r: 1 + Math.random() * 2.8, maxLife: 3 + Math.random() * 3 });
+    }
+  };
 
   const step = (dt) => {
     ctx.clearRect(0, 0, w, h);
@@ -185,6 +192,7 @@ function setupCursor() {
     return true;
   };
   loop(step).start();
+  fx.sparkBurst = (x, y, count, power) => { if (isLive()) emit(x, y, count, power); };
 
   const hotSelector = 'a, button, [role="tab"], summary, [data-tilt]';
   window.addEventListener('pointermove', (e) => {
@@ -554,6 +562,170 @@ function setupGallery() {
   }));
 }
 
+/* ---------- the hero fire (WebGL 2, loaded only where it runs) ---------- */
+
+const heroLook = () => (window.innerWidth > 760
+  ? { center: 0.74, spread: 0.62, height: 1.2 }
+  : { center: 0.62, spread: 1.15, height: 0.95 });
+
+// Fewer pixels when frames run long; the fire is soft, so a lower resolution barely shows.
+// Returns true when it is as small as it goes and still slow (no GPU): then hold a still frame.
+function adaptiveScale(fire) {
+  let frames = 0;
+  let spent = 0;
+  return (dt) => {
+    frames += 1;
+    spent += dt;
+    if (frames < 60) return false;
+    const slow = spent / frames > 1 / 40;
+    frames = 0;
+    spent = 0;
+    if (!slow) return false;
+    if (fire.scale > 0.22) { fire.setScale(fire.scale * 0.8); return false; }
+    return true;
+  };
+}
+
+async function setupHeroFire() {
+  const hero = document.querySelector('.hero');
+  if (!hero || !('WebGL2RenderingContext' in window)) return;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'fire-gl';
+  canvas.setAttribute('aria-hidden', 'true');
+  hero.querySelector('.heat').after(canvas);
+  let fire = null;
+  try {
+    const { createFire } = await import('./fire.js');
+    fx.createFire = createFire;
+    fire = createFire(canvas, { ...heroLook(), scale: 0.5 });
+  } catch (err) {
+    console.error('hero fire failed', err);
+  }
+  if (!fire) { canvas.remove(); return; }
+  fx.heroFire = fire;
+  hero.classList.add('has-gl-fire');
+
+  let time = 2.5; // start mid-burn, so the very first frame already has flames
+  let visible = true;
+  let tooSlow = false;
+  const adapt = adaptiveScale(fire);
+  // Paused, reduced motion or too slow: one still frame, so the fire is there but does not move.
+  const still = () => fire.draw(time, 0);
+  const runner = loop((dt) => {
+    if (!visible || !isLive() || tooSlow) return false;
+    time += dt;
+    if (adapt(dt)) { tooSlow = true; still(); return false; }
+    fire.draw(time, dt);
+    return true;
+  });
+  const sync = () => {
+    if (visible && isLive() && !tooSlow) runner.start();
+    else { runner.stop(); still(); }
+  };
+  new IntersectionObserver((entries) => { visible = entries[0].isIntersecting; sync(); }).observe(hero);
+  canvas.addEventListener('webglcontextlost', () => { runner.stop(); canvas.remove(); hero.classList.remove('has-gl-fire'); fx.heroFire = null; });
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(() => { fire.setLook(heroLook()); fire.resize(); still(); }, 150);
+  });
+  window.addEventListener('pointermove', (e) => {
+    const r = hero.getBoundingClientRect();
+    const inside = e.clientY >= r.top && e.clientY <= r.bottom;
+    // Capped so the flames lean toward the cursor without sweeping across the words.
+    const lean = (e.clientX / window.innerWidth - heroLook().center) * 2.2;
+    fire.lean(inside ? Math.max(-0.55, Math.min(0.55, lean)) : 0);
+  }, { passive: true });
+  hero.addEventListener('pointerdown', () => fire.flare(0.9));
+  onFireChange(sync);
+  sync();
+}
+
+/* ---------- easter egg: type "fire" (or tap the name five times) ---------- */
+
+const BLAZE_MS = 4000;
+
+function blazeOverlay() {
+  if (!fx.createFire) return null;
+  const canvas = document.createElement('canvas');
+  canvas.className = 'blaze-gl';
+  canvas.setAttribute('aria-hidden', 'true');
+  document.body.append(canvas);
+  const fire = fx.createFire(canvas, { center: 0.5, spread: 1.3, height: 1.0, gain: 0.55, scale: 0.4 });
+  if (!fire) { canvas.remove(); return null; }
+  fire.flare(0.9, BLAZE_MS - 400);
+  let time = 1.5;
+  const runner = loop((dt) => { time += dt; fire.draw(time, dt); return true; });
+  runner.start();
+  requestAnimationFrame(() => canvas.classList.add('is-lit'));
+  return () => {
+    canvas.classList.remove('is-lit');
+    setTimeout(() => { runner.stop(); fire.destroy(); canvas.remove(); }, 700);
+  };
+}
+
+function setupEasterEgg() {
+  const name = document.querySelector('.hero-name');
+  const status = document.createElement('p');
+  status.className = 'visually-hidden';
+  status.setAttribute('role', 'status');
+  const toast = document.createElement('p');
+  toast.className = 'blaze-toast';
+  toast.setAttribute('aria-hidden', 'true');
+  document.body.append(status, toast);
+  let toastTimer = 0;
+  const say = (message, ms) => {
+    toast.textContent = message;
+    status.textContent = message;
+    toast.classList.add('is-shown');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => toast.classList.remove('is-shown'), ms);
+  };
+
+  let blazing = false;
+  const ignite = () => {
+    if (blazing) return;
+    if (!state.motionOK) { say('You found it. Your device asks for less motion, so the fire stays calm.', 4000); return; }
+    if (state.paused) { say('You found it. Light the fire first: the button at the top.', 4000); return; }
+    blazing = true;
+    say('You found the fire.', BLAZE_MS - 600);
+    root.classList.add('ablaze');
+    const heads = [...document.querySelectorAll('[data-cool]')];
+    heads.forEach((h) => h.classList.add('is-hot'));
+    if (fx.heroFire) fx.heroFire.flare(1.2, BLAZE_MS);
+    fx.emberBurst(220);
+    let bursts = 0;
+    const sparks = setInterval(() => {
+      fx.sparkBurst(Math.random() * window.innerWidth, window.innerHeight * (0.35 + Math.random() * 0.6), 18, 1.4);
+      bursts += 1;
+      if (bursts > 10) clearInterval(sparks);
+    }, 220);
+    const putOut = blazeOverlay();
+    setTimeout(() => {
+      root.classList.remove('ablaze');
+      heads.forEach((h) => h.classList.remove('is-hot'));
+      if (putOut) putOut();
+      blazing = false;
+    }, BLAZE_MS);
+  };
+
+  let typed = '';
+  document.addEventListener('keydown', (e) => {
+    if (e.ctrlKey || e.metaKey || e.altKey || e.key.length !== 1) return;
+    if (e.target.closest && e.target.closest('input, textarea, select, [contenteditable]')) return;
+    typed = (typed + e.key.toLowerCase()).slice(-4);
+    if (typed === 'fire') { typed = ''; ignite(); }
+  });
+  // Touch screens have no keyboard: five taps on the name within two and a half seconds.
+  let taps = [];
+  name.addEventListener('click', () => {
+    const now = performance.now();
+    taps = [...taps.filter((t) => now - t < 2500), now];
+    if (taps.length >= 5) { taps = []; ignite(); }
+  });
+  console.info('%cType "fire" anywhere on this page.', 'font: 700 14px sans-serif; color: #ff5a1f');
+}
+
 /* ---------- top bar ---------- */
 
 function setupTopbar() {
@@ -563,7 +735,7 @@ function setupTopbar() {
   update();
 }
 
-const steps = [setupFireToggle, setupForge, setupCooling, setupTyping, setupEmbers, setupCursor, setupTilt, setupCounters, setupChart, setupFuse, setupTabs, setupFilters, setupGallery, setupPlayer, setupTopbar];
+const steps = [setupFireToggle, setupForge, setupCooling, setupTyping, setupEmbers, setupCursor, setupTilt, setupCounters, setupChart, setupFuse, setupTabs, setupFilters, setupGallery, setupPlayer, setupTopbar, setupHeroFire, setupEasterEgg];
 steps.forEach((fn) => {
   try { fn(); } catch (err) { console.error(`${fn.name} failed`, err); }
 });

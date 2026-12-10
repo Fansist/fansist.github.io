@@ -15,6 +15,7 @@ Plain HTML, CSS and JavaScript with no build step and no dependencies.
 | `index.html` | All the content. Everything is readable with JavaScript turned off. |
 | `assets/css/site.css` | Every style, including the fire palette and the type scale. |
 | `assets/js/site.js` | The effects: ember canvas, torch cursor, card tilt, typing line, counters, chart hover, timeline fuse, tabs, filters and the video player. |
+| `assets/js/fire.js` | The hero's real-time fire: a ray-marched WebGL 2 shader, loaded only where WebGL 2 works. |
 | `assets/fonts/` | Big Shoulders Display and Hanken Grotesk (SIL Open Font License), self-hosted. |
 | `assets/img/sites/` | Screenshots of the 42 sample sites. |
 | `assets/img/videos/` | The channel's YouTube thumbnails, served from here. |
@@ -23,6 +24,9 @@ Plain HTML, CSS and JavaScript with no build step and no dependencies.
 
 A **Pause fire** button in the top bar stops every moving effect, and the
 browser's reduced-motion setting turns them off from the start.
+
+There is an easter egg: type `fire` anywhere on the page, or tap the big name
+five times on a phone.
 
 ## Updating the numbers
 
