@@ -130,3 +130,29 @@ chip, at about 150 ms a frame. Now the fire asks for a hardware context only
 page is idle, fades in over the CSS glow, and gives up within about two seconds if frames are
 still hopeless. Phones also get smaller copies of the big screenshots and the portrait
 (`srcset` and `sizes`). Accessibility, best practices and SEO were already 100.
+
+## Game sections that look like their games
+
+Build a Fire, Fathomless and Geolinn each get a section themed by the game itself, not by this site.
+Every colour, face and motion below is taken from the game's own source.
+
+- **Build a Fire** stays in the site's fire palette: it is the one game that is about fire.
+- **Fathomless** (`#fathomless`): the page dives into the game's abyss (`#01070b`), with its sonar cyan
+  (`hsl(190 95% 70%)`), its thin, wide-tracked uppercase title and its four zones in the hues
+  `js/config.js` gives them (190, 262, 322, 138). The background is a cave that only a ping reveals,
+  the game's one mechanic: click or tap the water, or wait for the submersible's own pings. Echoes
+  fade to a faint memory, as the README says mapped walls do. The cave sits in the padding and side
+  margins, never behind words. It stops with Pause fire; reduced motion shows a still chart.
+- **Geolinn** (`#geolinn`): the page turns into its atlas. Paper `#f3ead6`, Geolinn's own contour
+  SVG, its sea teal and terracotta, its pill buttons and its faces, Fraunces and DM Sans (self-hosted,
+  declared under their own names so they load only for this section). Fraunces is on the anti-slop
+  list of overused faces; here it is used because it is Geolinn's face, which is the point.
+- The playable prompt, "Name a country in Africa", is scored by Geolinn's own engine: the answers,
+  accepted spellings, points, tiers, "1 in N" shares, common answers and rare finds were computed by
+  running `buildAtlas`, `matchGuess`, `scoreAnswer` and `summarize` from the Geolinn repo on its data
+  (`assets/data/geolinn-africa.json`, 6 KB gzipped). Name matching and typo tolerance are ported from
+  its `js/text.js`, so it accepts what the game accepts.
+- The cursor takes each game's colours over its section (sonar cyan, or teal and terracotta), and
+  fire sparks stay out of both.
+- Contrast, every new text colour on its ground: lowest 5.2:1 for text (Geolinn's teal italic, which
+  is large) and 5.9:1 for body text; the input placeholder is 3.5:1.

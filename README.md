@@ -15,6 +15,8 @@ Plain HTML, CSS and JavaScript with no build step and no dependencies.
 | `index.html` | All the content. Everything is readable with JavaScript turned off. |
 | `assets/css/site.css` | Every style, including the fire palette and the type scale. |
 | `assets/js/site.js` | The effects: ember canvas, torch cursor, card tilt, typing line, counters, chart hover, timeline fuse, tabs, filters and the video player. |
+| `assets/js/games.js` | The Fathomless sonar cave and the playable Geolinn prompt. |
+| `assets/data/geolinn-africa.json` | Geolinn's scores for "Name a country in Africa", computed with Geolinn's own engine. |
 | `assets/js/fire.js` | The hero's real-time fire: a ray-marched WebGL 2 shader. It runs only on a real graphics chip; elsewhere the CSS glow stays. Add `?forcefire` to the URL to test it on a machine without one. |
 | `assets/fonts/` | Big Shoulders Display and Hanken Grotesk (SIL Open Font License), self-hosted. |
 | `assets/img/sites/` | Screenshots of the 42 sample sites. |

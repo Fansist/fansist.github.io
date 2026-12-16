@@ -1,6 +1,8 @@
 // fansist.github.io: every effect here is an enhancement. With JavaScript off,
 // all content is still visible and every link still works.
 
+import { setupSonar, setupGeoTry } from './games.js';
+
 const root = document.documentElement;
 const motionQuery = matchMedia('(prefers-reduced-motion: reduce)');
 // deliberate-ignore no-active-state: (hover: hover) is a media query, not a hover style.
@@ -204,8 +206,11 @@ function setupCursor() {
     dot.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
     root.classList.remove('cursor-out');
     root.classList.toggle('cursor-hot', Boolean(e.target.closest && e.target.closest(hotSelector)));
+    // Over a game's section the cursor takes that game's colours, and fire sparks stay out of it.
+    const themed = e.target.closest && e.target.closest('[data-cursor]');
+    if (themed) root.dataset.cursorTheme = themed.dataset.cursor; else delete root.dataset.cursorTheme;
     const dist = Math.hypot(pos.x - lastSpawn.x, pos.y - lastSpawn.y);
-    if (dist > 14 && isLive()) {
+    if (dist > 14 && isLive() && !themed) {
       emit(pos.x, pos.y, Math.min(4, Math.ceil(dist / 30)), 0.6);
       lastSpawn = { x: pos.x, y: pos.y };
     }
@@ -213,7 +218,7 @@ function setupCursor() {
   window.addEventListener('pointerdown', (e) => {
     if (e.pointerType !== 'mouse') return;
     root.classList.add('cursor-down');
-    if (isLive()) emit(e.clientX, e.clientY, 22, 1.2);
+    if (isLive() && !root.dataset.cursorTheme) emit(e.clientX, e.clientY, 22, 1.2);
   });
   window.addEventListener('pointerup', () => root.classList.remove('cursor-down'));
   document.addEventListener('pointerleave', () => root.classList.add('cursor-out'));
@@ -311,6 +316,8 @@ function setupTyping() {
     'software that teaches each kid differently.',
     'maps of five thousand years of history.',
     'websites for businesses that don’t have one.',
+    'a submarine game you play by sound.',
+    'a geography game where rare answers win.',
     'a game about a fire. Soon.',
   ];
   if (!state.motionOK) return;
@@ -762,7 +769,8 @@ function setupTopbar() {
   update();
 }
 
-const steps = [setupFireToggle, setupForge, setupCooling, setupTyping, setupEmbers, setupCursor, setupTilt, setupCounters, setupChart, setupFuse, setupTabs, setupFilters, setupGallery, setupPlayer, setupTopbar, () => whenIdle(setupHeroFire), setupEasterEgg];
+const steps = [setupFireToggle, setupForge, setupCooling, setupTyping, setupEmbers, setupCursor, setupTilt, setupCounters, setupChart, setupFuse, setupTabs, setupFilters, setupGallery, setupPlayer, setupTopbar, () => whenIdle(setupHeroFire), setupEasterEgg,
+  () => setupSonar({ isLive, onFireChange, motionOK: () => state.motionOK }), () => setupGeoTry({ motionOK: () => state.motionOK })];
 steps.forEach((fn) => {
   try { fn(); } catch (err) { console.error(`${fn.name} failed`, err); }
 });

@@ -21,6 +21,30 @@
   font-display: swap;
 }
 
+/* Geolinn's own faces, used only inside its section, so they load only where that section is drawn. */
+@font-face {
+  /* deliberate-ignore overused-font: Fraunces is Geolinn's own face, used only in its section */
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces.woff2") format("woff2");
+  font-weight: 500 800;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  /* deliberate-ignore overused-font: Fraunces is Geolinn's own face, used only in its section */
+  font-family: "Fraunces";
+  src: url("../fonts/fraunces-italic.woff2") format("woff2");
+  font-weight: 500;
+  font-style: italic;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("../fonts/dm-sans.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
 :root {
   /* ground and surfaces: a warm charcoal, stepped by lightness */
   --char: #120a06;
@@ -568,6 +592,179 @@ html.js .game-thumbs { display: grid; }
 .status { display: inline-flex; align-items: center; gap: var(--s-1); margin-top: var(--s-3); font-weight: 700; color: var(--flame); font-size: var(--t-2); }
 .status-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--flame); }
 
+/* ---------- Fathomless: the page dives into the game's own abyss ---------- */
+
+.fathom {
+  --abyss: #01070b; --sonar: hsl(190 95% 70%); --echo-ink: #d7f4f7; --echo-muted: #7fa3aa; --danger: hsl(14 100% 62%);
+  position: relative; isolation: isolate; overflow: hidden;
+  padding: var(--section) 0;
+  background: var(--abyss); color: var(--echo-ink);
+}
+/* The descent: the warm page fades into black water at the top edge. */
+.fathom::before { content: ""; position: absolute; inset: 0 0 auto; height: 180px; z-index: -1; background: linear-gradient(var(--char), transparent); pointer-events: none; }
+.sonar { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; }
+.fathom-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 4fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.fathom-title {
+  /* Ten letters at 0.32em tracking run about 9.4 font-sizes wide: sized so they fit their column. */
+  font: 400 clamp(1.9rem, 4.7vw, 4.3rem)/1 var(--text);
+  text-transform: uppercase; letter-spacing: 0.32em; margin-right: -0.32em;
+  color: var(--sonar);
+  /* deliberate-ignore colored-glow: the title is sonar light, as in the game */
+  text-shadow: 0 0 28px hsl(190 95% 55% / 0.55), 0 0 2px hsl(190 95% 85% / 0.9);
+}
+.fathom-tagline { margin-top: var(--s-3); font-style: italic; letter-spacing: 0.12em; color: #bcd9de; font-size: var(--t-1); }
+.fathom-lead { margin-top: var(--s-5); max-width: 56ch; }
+.fathom-hint { margin-top: var(--s-3); color: var(--echo-muted); font-size: var(--t-0); letter-spacing: 0.14em; text-transform: uppercase; }
+.fathom-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin-top: var(--s-5); }
+.fathom-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 var(--s-5);
+  border: 1px solid hsl(190 95% 70% / 0.6); border-radius: 2px;
+  background: rgb(3 14 20 / 0.78); color: var(--echo-ink);
+  text-decoration: none; text-transform: uppercase; letter-spacing: 0.3em; font-weight: 600; font-size: 0.9375rem;
+  transition: border-color var(--fast) var(--ease), background-color var(--fast) var(--ease);
+}
+.fathom-btn:hover { color: var(--echo-ink); border-color: var(--sonar); background: rgb(6 40 52 / 0.9); }
+.fathom-btn:active { background: rgb(10 60 76 / 0.9); }
+.fathom-btn:focus-visible { outline-color: var(--sonar); }
+.fathom-note { color: var(--echo-muted); font-size: var(--t-0); }
+.fathom a:not(.fathom-btn) { text-decoration-color: var(--sonar); }
+
+/* A depth gauge: one line down the side, each zone in the hue the game gives it. */
+.depth-gauge { list-style: none; position: relative; padding-left: var(--s-5); display: grid; gap: var(--s-4); }
+.depth-gauge::before { content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 1px; background: linear-gradient(hsl(190 80% 60% / 0.6), hsl(138 60% 50% / 0.5)); }
+.depth-gauge li { position: relative; display: grid; gap: 2px; }
+.depth-gauge li::before { content: ""; position: absolute; left: calc(-1 * var(--s-5) + 3px); top: 6px; width: 9px; height: 9px; border-radius: 50%; background: hsl(var(--h) 92% 66%); box-shadow: 0 0 0 3px var(--abyss); }
+.depth-range { color: var(--echo-muted); font-size: var(--t-0); letter-spacing: 0.14em; text-transform: uppercase; }
+.depth-gauge b { font-weight: 600; color: hsl(var(--h) 90% 74%); letter-spacing: 0.06em; }
+.depth-tag { color: #bcd9de; font-style: italic; }
+
+.fathom-shots { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-3); margin-top: clamp(56px, 7vw, 96px); }
+.fathom-shots figure { margin: 0; }
+.fathom-shots img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 1px solid hsl(var(--h) 80% 60% / 0.35); border-radius: 2px; background: #020c12; }
+.fathom-shots figcaption { margin-top: var(--s-1); color: var(--echo-muted); font-size: 0.8125rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.fathom-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-4); margin-top: var(--s-5); padding-top: var(--s-4); border-top: 1px solid hsl(190 60% 50% / 0.2); }
+.fathom-facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.fathom-facts dd { margin: 0; font: 400 clamp(2rem, 4vw, 3.25rem)/1.05 var(--text); letter-spacing: 0.08em; color: var(--sonar); }
+.fathom-facts dt { margin-top: var(--s-1); color: var(--echo-muted); font-size: var(--t-0); letter-spacing: 0.12em; text-transform: uppercase; }
+.fathom-stack { margin-top: var(--s-4); max-width: 72ch; color: #bcd9de; }
+
+/* ---------- Geolinn: the page turns into its atlas ---------- */
+
+.geolinn {
+  --paper: #f3ead6; --card: #fbf6ea; --g-ink: #26221c; --g-ink-soft: #5f574a; --g-line: #d8c8a6; --g-line-soft: #e6dac0;
+  --sea: #1d6a72; --sea-deep: #134c53; --sea-tint: #d6e6e2; --g-accent: #c4532f; --g-accent-deep: #a2401f;
+  --t1: #df7f2a; --t2: #d4ab1f; --t3: #4a9455; --t4: #2f74b5; --t5: #7c4bb3;
+  --g-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
+  --g-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --g-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 1px 2px rgb(60 45 20 / 0.08), 0 8px 24px -12px rgb(60 45 20 / 0.25);
+  position: relative; padding: var(--section) 0;
+  color: var(--g-ink); font-family: var(--g-ui);
+  /* Laid out only near the screen, so its two typefaces download only then, not with the page. */
+  content-visibility: auto; contain-intrinsic-size: auto 1800px;
+  background-color: var(--paper);
+  /* Geolinn's own contour lines, like a topographic map. */
+  background-image:
+    radial-gradient(ellipse at 15% -10%, rgb(255 255 255 / 0.35), transparent 55%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='520' height='520' viewBox='0 0 520 520'%3E%3Cg fill='none' stroke='%23786034' stroke-opacity='.26' stroke-width='1.2'%3E%3Cpath d='M-20 120c60-40 120-60 190-30s110 70 190 40 120-90 180-60'/%3E%3Cpath d='M-20 150c70-35 130-45 190-15s120 80 200 45 110-80 170-55'/%3E%3Cpath d='M-20 185c75-25 135-30 195 0s125 85 205 48 105-70 160-48'/%3E%3Cpath d='M140 300c25-45 85-60 125-35s40 85-5 105-100 15-120-20-10-30 0-50z'/%3E%3Cpath d='M165 302c18-30 62-40 90-22s28 58-5 72-70 10-84-14-8-20-1-36z'/%3E%3Cpath d='M190 305c10-17 35-22 52-12s16 33-3 41-40 6-48-8-5-12-1-21z'/%3E%3Cpath d='M-20 420c80 20 150 40 220 10s150-60 230-30 80 40 110 30'/%3E%3Cpath d='M-20 455c85 18 155 30 225 2s150-50 225-22 85 35 110 28'/%3E%3Cpath d='M380 250c30-20 80-15 100 15s0 70-40 70-75-25-75-50 5-25 15-35z'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: auto, 520px 520px;
+}
+.geolinn ::selection { background: var(--sea); color: var(--card); }
+.geolinn a { text-decoration-color: var(--g-accent); }
+.geolinn a:hover { color: var(--sea-deep); }
+.geolinn :focus-visible { outline-color: var(--sea); }
+.geolinn-grid { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: clamp(40px, 6vw, 96px); align-items: start; }
+.geolinn-brand { display: inline-flex; align-items: center; gap: var(--s-2); font: 800 1.75rem/1 var(--g-display); color: var(--g-ink); }
+.geolinn-brand svg { width: 40px; height: 40px; color: var(--sea); }
+.geolinn-brand .needle { fill: var(--g-accent); }
+.geolinn-title { margin-top: var(--s-4); font: 800 clamp(2.6rem, 6.4vw, 5.25rem)/1 var(--g-display); letter-spacing: -0.02em; font-optical-sizing: auto; }
+.geolinn-title em { font-style: italic; font-weight: 500; color: var(--sea); }
+.geolinn-lead { margin-top: var(--s-4); font-size: 1.1875rem; max-width: 52ch; }
+.geolinn-body { margin-top: var(--s-3); color: var(--g-ink-soft); max-width: 56ch; }
+.geolinn-facts { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; gap: var(--s-5); margin-top: var(--s-5); }
+.geolinn-facts > div { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+.geolinn-facts dd { margin: 0; font: 800 clamp(1.75rem, 3vw, 2.5rem)/1 var(--g-display); color: var(--g-ink); }
+.geolinn-facts dt { margin-top: 4px; color: var(--g-ink-soft); font-size: var(--t-0); }
+.geolinn-btn {
+  display: inline-flex; align-items: center; min-height: 48px; margin-top: var(--s-5); padding: 0 var(--s-5);
+  /* Geolinn's buttons are pills, so this one is too. */
+  border-radius: 999px; background: var(--sea); color: var(--card);
+  font: 700 1rem var(--g-ui); text-decoration: none; box-shadow: var(--g-shadow);
+  transition: background-color var(--fast) var(--ease);
+}
+.geolinn-btn:hover { background: var(--sea-deep); color: var(--card); }
+.geolinn-btn:active { scale: 0.98; }
+
+/* The try card is shaped like a Geolinn prompt card. */
+.geo-try { background: var(--card); border-radius: 16px; box-shadow: var(--g-shadow); padding: var(--s-4); }
+.geo-try[hidden] { display: none; }
+html.js .geo-try-fallback { display: none; }
+.geo-try-fallback { color: var(--g-ink-soft); }
+.geo-try-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1); color: var(--g-ink-soft); font-size: var(--t-0); }
+.geo-chip { padding: 2px 10px; border-radius: 999px; background: var(--sea-tint); color: var(--sea-deep); font-weight: 700; font-size: 0.8125rem; }
+.geo-try-prompt { display: block; margin-top: var(--s-2); font: 800 clamp(1.6rem, 3vw, 2.1rem)/1.15 var(--g-display); letter-spacing: -0.01em; }
+.geo-try-row { display: flex; gap: var(--s-1); margin-top: var(--s-3); }
+.geo-try input {
+  flex: 1; min-width: 0; min-height: 48px; padding: 0 var(--s-3);
+  border: 1.5px solid var(--g-line); border-radius: 10px; background: var(--paper);
+  color: var(--g-ink); font: 500 1.0625rem var(--g-ui);
+}
+.geo-try input::placeholder { color: #857b6a; }
+.geo-try input:focus-visible { outline: 2px solid var(--sea); outline-offset: 1px; border-color: var(--sea); }
+.geo-try button {
+  min-height: 48px; padding: 0 var(--s-4); border: 0; border-radius: 10px;
+  background: var(--sea); color: var(--card); font: 700 1rem var(--g-ui); cursor: pointer;
+  transition: background-color var(--fast) var(--ease);
+}
+.geo-try button:hover { background: var(--sea-deep); }
+.geo-try button:active { scale: 0.97; }
+.geo-try-feedback { min-height: 1.5em; margin-top: var(--s-1); color: var(--g-accent-deep); font-size: 0.9375rem; }
+.geo-try-feedback.is-good { color: var(--g-ink-soft); }
+.geo-try-result { display: flex; align-items: center; gap: var(--s-3); margin-top: var(--s-2); padding-top: var(--s-3); border-top: 1px solid var(--g-line-soft); }
+.geo-try-result[hidden] { display: none; }
+.geo-stamp {
+  --tier: var(--t1);
+  flex: none; display: grid; place-items: center; align-content: center;
+  width: 96px; height: 96px; border-radius: 50%;
+  border: 3px solid var(--tier); box-shadow: inset 0 0 0 4px var(--card), inset 0 0 0 5px var(--tier);
+  background: color-mix(in srgb, var(--tier) 10%, var(--card));
+  rotate: -6deg;
+}
+.geo-stamp[data-tier="2"] { --tier: var(--t2); }
+.geo-stamp[data-tier="3"] { --tier: var(--t3); }
+.geo-stamp[data-tier="4"] { --tier: var(--t4); }
+.geo-stamp[data-tier="5"] { --tier: var(--t5); }
+.geo-stamp b { font: 800 2rem/1 var(--g-display); color: var(--g-ink); font-variant-numeric: tabular-nums; }
+.geo-stamp span { font-size: 0.625rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--g-ink); text-align: center; max-width: 80px; }
+html.js .geo-stamp.is-stamping { animation: stamp 420ms var(--ease) both; }
+@keyframes stamp { from { scale: 1.35; rotate: 4deg; } }
+.geo-answer-name { font: 800 1.375rem/1.2 var(--g-display); }
+.geo-answer-note { color: var(--g-ink-soft); font-size: 0.9375rem; }
+.geo-tried { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--s-3); }
+.geo-tried li { display: inline-flex; align-items: center; gap: 6px; padding: 2px 10px; border-radius: 999px; background: var(--g-line-soft); font-size: 0.8125rem; }
+.geo-tried li::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--dot, var(--t1)); }
+.geo-try-reveal { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: var(--s-4); margin-top: var(--s-4); padding-top: var(--s-3); border-top: 1px solid var(--g-line-soft); }
+.geo-try-reveal[hidden] { display: none; }
+.geo-try-label { font-size: 0.75rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--g-ink-soft); }
+.geo-common { list-style: none; display: grid; gap: 4px; margin-top: var(--s-1); }
+.geo-common li { position: relative; display: flex; justify-content: space-between; padding: 4px 8px; border-radius: 6px; font-size: 0.875rem; isolation: isolate; }
+.geo-common li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--share); border-radius: 6px; background: var(--g-line-soft); z-index: -1; }
+.geo-common li.is-mine { font-weight: 700; }
+.geo-gems { list-style: none; display: grid; gap: 4px; margin-top: var(--s-1); font-size: 0.875rem; }
+.geo-gems li::before { content: "◆ "; color: var(--t5); }
+.geo-try-foot { margin-top: var(--s-3); color: var(--g-ink-soft); font-size: 0.8125rem; }
+.geolinn-shots { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); margin-top: clamp(56px, 7vw, 96px); align-items: start; }
+.geolinn-shots figure { margin: 0; }
+.geolinn-shots img { width: 100%; border-radius: 16px; box-shadow: var(--g-shadow); }
+.geolinn-shots figcaption { margin-top: var(--s-2); color: var(--g-ink-soft); font-size: var(--t-0); }
+
+/* The cursor takes each game's colours while it is over that game's section. */
+html[data-cursor-theme="sonar"] .cursor-ring { border-color: hsl(190 95% 70%); }
+html[data-cursor-theme="sonar"] .cursor-dot { background: hsl(190 95% 82%); }
+html[data-cursor-theme="sonar"].cursor-hot .cursor-ring { background: hsl(190 95% 70% / 0.14); border-color: hsl(190 95% 80%); }
+html[data-cursor-theme="map"] .cursor-ring { border-color: #1d6a72; }
+html[data-cursor-theme="map"] .cursor-dot { background: #c4532f; }
+html[data-cursor-theme="map"].cursor-hot .cursor-ring { background: rgb(29 106 114 / 0.12); border-color: #134c53; }
+
 /* ---------- sites ---------- */
 
 .sites { padding: var(--section) 0; }
@@ -704,7 +901,7 @@ html.ablaze .hero-name .ch { animation: none; color: var(--flame); transition: c
 /* ---------- responsive ---------- */
 
 @media (max-width: 1000px) {
-  .limud-grid, .hearth-grid { grid-template-columns: minmax(0, 1fr); }
+  .limud-grid, .hearth-grid, .fathom-grid, .geolinn-grid { grid-template-columns: minmax(0, 1fr); }
   .spec { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .shorts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 }
@@ -714,6 +911,11 @@ html.ablaze .hero-name .ch { animation: none; color: var(--flame); transition: c
   .shorts li { scroll-snap-align: start; }
   .spec { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .comic-strip { grid-template-columns: minmax(0, 1fr); }
+  .fathom-shots, .fathom-facts { grid-template-columns: minmax(0, 1fr); }
+  .geolinn-shots { grid-template-columns: minmax(0, 1fr); }
+  .geo-try-reveal { grid-template-columns: minmax(0, 1fr); }
+  .geo-try { padding: var(--s-3); }
+  .geo-try-result { flex-direction: row; }
   .game-thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .limud-shots { padding: 0 12% 12% 0; }
   .phone { width: 30%; border-width: 5px; border-radius: 18px; }
