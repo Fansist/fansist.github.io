@@ -119,12 +119,30 @@ function program(gl) {
   return prog;
 }
 
-// Returns null where WebGL 2 is missing, so the caller keeps the CSS glow.
+const SOFTWARE_RENDERER = /swiftshader|llvmpipe|softpipe|software|basic render/i;
+
+// Without a graphics chip the browser draws WebGL on the CPU, and every frame of this
+// shader then blocks the page for over 100 ms. So ask for a hardware context only, and
+// refuse a software renderer by name where the browser still hands one out.
+function isSoftware(gl) {
+  const info = gl.getExtension('WEBGL_debug_renderer_info');
+  const name = info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl.getParameter(gl.RENDERER);
+  return SOFTWARE_RENDERER.test(String(name));
+}
+
+// Returns null where WebGL 2 is missing or slow, so the caller keeps the CSS glow.
+// options.force skips the hardware check (used to test the fire on machines without a GPU).
 export function createFire(canvas, options) {
   const gl = canvas.getContext('webgl2', {
     alpha: false, antialias: false, depth: false, stencil: false, powerPreference: 'low-power',
+    failIfMajorPerformanceCaveat: !options.force,
   });
   if (!gl) return null;
+  if (!options.force && isSoftware(gl)) {
+    const lose = gl.getExtension('WEBGL_lose_context');
+    if (lose) lose.loseContext();
+    return null;
+  }
   const prog = program(gl);
   gl.useProgram(prog);
 

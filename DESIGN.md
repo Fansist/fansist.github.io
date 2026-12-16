@@ -114,3 +114,19 @@ Every picture on the page is real; none is a stock image or a mock-up of a produ
   full-width fire, an ember burst, hot headings, sparks) and says so in a toast and a status message.
   Paused or reduced motion: it explains instead of moving. No flashing: nothing changes faster than
   the flames already do.
+
+## Speed
+
+Lighthouse, run locally before and after (December 16, 2026):
+
+| | Performance, phone | Performance, desktop | Main thread blocked (phone / desktop) |
+|---|---|---|---|
+| Before | 67 | 61 | 2,580 ms / 4,030 ms |
+| After | 97 | 100 | 10 ms / 0 ms |
+
+Almost all of the "before" was the hero fire drawing on the CPU in a browser with no graphics
+chip, at about 150 ms a frame. Now the fire asks for a hardware context only
+(`failIfMajorPerformanceCaveat`) and refuses a software renderer by name, starts only once the
+page is idle, fades in over the CSS glow, and gives up within about two seconds if frames are
+still hopeless. Phones also get smaller copies of the big screenshots and the portrait
+(`srcset` and `sizes`). Accessibility, best practices and SEO were already 100.

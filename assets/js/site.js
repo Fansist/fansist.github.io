@@ -58,9 +58,11 @@ function loop(step) {
   let raf = 0;
   let last = 0;
   const frame = (t) => {
-    const dt = Math.min((t - last) / 1000, 0.05);
+    // dt is capped so motion never jumps; raw is the true frame time, for measuring speed.
+    const raw = (t - last) / 1000;
+    const dt = Math.min(raw, 0.05);
     last = t;
-    const keep = step(dt);
+    const keep = step(dt, raw);
     raf = keep ? requestAnimationFrame(frame) : 0;
   };
   return {
@@ -551,11 +553,14 @@ function setupGallery() {
       if (link) link.href = btn.dataset.full;
       const mine = ++latest;
       const next = new Image();
+      // Same candidates and sizes as the visible image, so the preload fetches the file it will show.
+      if (btn.dataset.srcset) { next.sizes = main.sizes; next.srcset = btn.dataset.srcset; }
       next.src = btn.dataset.full;
       // Swap only once the new picture is decoded, and only if no later click replaced it.
       const show = () => {
         if (mine !== latest) return;
-        main.src = next.src;
+        if (btn.dataset.srcset) main.srcset = btn.dataset.srcset;
+        main.src = btn.dataset.full;
         main.alt = btn.dataset.alt;
         main.classList.remove('is-swapping');
       };
@@ -574,22 +579,35 @@ const heroLook = () => (window.innerWidth > 760
   : { center: 0.62, spread: 1.15, height: 0.95 });
 
 // Fewer pixels when frames run long; the fire is soft, so a lower resolution barely shows.
-// Returns true when it is as small as it goes and still slow (no GPU): then hold a still frame.
+// Returns true to give up and hold a still frame: when frames are hopeless (under 12 a
+// second, judged after 10 frames, so about two seconds of stutter at worst), or still slow
+// at the smallest size (judged every 30 frames).
+const WARMUP_FRAMES = 5;
 function adaptiveScale(fire) {
+  let seen = 0;
   let frames = 0;
   let spent = 0;
   return (dt) => {
+    seen += 1;
+    if (seen <= WARMUP_FRAMES) return false; // the first frames include compiling the shader
     frames += 1;
     spent += dt;
-    if (frames < 60) return false;
-    const slow = spent / frames > 1 / 40;
+    if (frames === 10 && spent / frames > 1 / 12) return true; // hopeless: no need to wait for 30
+    if (frames < 30) return false;
+    const average = spent / frames;
     frames = 0;
     spent = 0;
-    if (!slow) return false;
+    if (average > 1 / 12) return true;
+    if (average <= 1 / 40) return false;
     if (fire.scale > 0.22) { fire.setScale(fire.scale * 0.8); return false; }
     return true;
   };
 }
+
+// Heavy, optional work waits until the page is idle, so it never delays the first paint or the first tap.
+const whenIdle = (fn) => ('requestIdleCallback' in window
+  ? requestIdleCallback(() => fn(), { timeout: 2500 })
+  : setTimeout(fn, 1200));
 
 async function setupHeroFire() {
   const hero = document.querySelector('.hero');
@@ -601,8 +619,9 @@ async function setupHeroFire() {
   let fire = null;
   try {
     const { createFire } = await import('./fire.js');
-    fx.createFire = createFire;
-    fire = createFire(canvas, { ...heroLook(), scale: 0.5 });
+    const force = new URLSearchParams(window.location.search).has('forcefire');
+    fx.createFire = (c, look) => createFire(c, { ...look, force });
+    fire = fx.createFire(canvas, { ...heroLook(), scale: 0.5 });
   } catch (err) {
     console.error('hero fire failed', err);
   }
@@ -616,10 +635,13 @@ async function setupHeroFire() {
   const adapt = adaptiveScale(fire);
   // Paused, reduced motion or too slow: one still frame, so the fire is there but does not move.
   const still = () => fire.draw(time, 0);
-  const runner = loop((dt) => {
+  // Fades in over the CSS glow on its first frame.
+  requestAnimationFrame(() => requestAnimationFrame(() => canvas.classList.add('is-lit')));
+  const runner = loop((dt, raw) => {
     if (!visible || !isLive() || tooSlow) return false;
     time += dt;
-    if (adapt(dt)) { tooSlow = true; still(); return false; }
+    // The real frame time: the capped dt would hide a 150 ms frame as 50 ms.
+    if (adapt(raw)) { tooSlow = true; still(); return false; }
     fire.draw(time, dt);
     return true;
   });
@@ -740,7 +762,7 @@ function setupTopbar() {
   update();
 }
 
-const steps = [setupFireToggle, setupForge, setupCooling, setupTyping, setupEmbers, setupCursor, setupTilt, setupCounters, setupChart, setupFuse, setupTabs, setupFilters, setupGallery, setupPlayer, setupTopbar, setupHeroFire, setupEasterEgg];
+const steps = [setupFireToggle, setupForge, setupCooling, setupTyping, setupEmbers, setupCursor, setupTilt, setupCounters, setupChart, setupFuse, setupTabs, setupFilters, setupGallery, setupPlayer, setupTopbar, () => whenIdle(setupHeroFire), setupEasterEgg];
 steps.forEach((fn) => {
   try { fn(); } catch (err) { console.error(`${fn.name} failed`, err); }
 });
