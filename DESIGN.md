@@ -145,7 +145,8 @@ Every colour, face and motion below is taken from the game's own source.
   margins, never behind words. It stops with Pause fire; reduced motion shows a still chart.
 - **Geolinn** (`#geolinn`): the page turns into its atlas. Paper `#f3ead6`, Geolinn's own contour
   SVG, its sea teal and terracotta, its pill buttons and its faces, Fraunces and DM Sans (self-hosted,
-  declared under their own names so they load only for this section). Fraunces is on the anti-slop
+  registered by `games.js` only when the section comes within about a screen of view; declared in
+  CSS, Lighthouse's browser fetched all 170 KB with the page and the phone score fell to 84). Fraunces is on the anti-slop
   list of overused faces; here it is used because it is Geolinn's face, which is the point.
 - The playable prompt, "Name a country in Africa", is scored by Geolinn's own engine: the answers,
   accepted spellings, points, tiers, "1 in N" shares, common answers and rare finds were computed by

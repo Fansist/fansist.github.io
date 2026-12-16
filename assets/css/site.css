@@ -21,30 +21,6 @@
   font-display: swap;
 }
 
-/* Geolinn's own faces, used only inside its section, so they load only where that section is drawn. */
-@font-face {
-  /* deliberate-ignore overused-font: Fraunces is Geolinn's own face, used only in its section */
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces.woff2") format("woff2");
-  font-weight: 500 800;
-  font-style: normal;
-  font-display: swap;
-}
-@font-face {
-  /* deliberate-ignore overused-font: Fraunces is Geolinn's own face, used only in its section */
-  font-family: "Fraunces";
-  src: url("../fonts/fraunces-italic.woff2") format("woff2");
-  font-weight: 500;
-  font-style: italic;
-  font-display: swap;
-}
-@font-face {
-  font-family: "DM Sans";
-  src: url("../fonts/dm-sans.woff2") format("woff2");
-  font-weight: 400 700;
-  font-display: swap;
-}
-
 :root {
   /* ground and surfaces: a warm charcoal, stepped by lightness */
   --char: #120a06;
@@ -654,6 +630,8 @@ html.js .game-thumbs { display: grid; }
   --paper: #f3ead6; --card: #fbf6ea; --g-ink: #26221c; --g-ink-soft: #5f574a; --g-line: #d8c8a6; --g-line-soft: #e6dac0;
   --sea: #1d6a72; --sea-deep: #134c53; --sea-tint: #d6e6e2; --g-accent: #c4532f; --g-accent-deep: #a2401f;
   --t1: #df7f2a; --t2: #d4ab1f; --t3: #4a9455; --t4: #2f74b5; --t5: #7c4bb3;
+  /* deliberate-ignore overused-font: Fraunces is Geolinn's own face, used only in its section.
+     Both faces are registered by games.js as the section nears the screen, never with the page. */
   --g-display: "Fraunces", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
   --g-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
   --g-shadow: 0 1px 0 rgb(255 255 255 / 0.6) inset, 0 1px 2px rgb(60 45 20 / 0.08), 0 8px 24px -12px rgb(60 45 20 / 0.25);

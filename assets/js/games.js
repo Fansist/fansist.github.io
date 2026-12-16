@@ -242,7 +242,30 @@ function findAnswer(data, guess) {
 const TIER_NOTES = { 1: 'What most people say', 2: 'A popular pick', 3: 'Off the main road', 4: 'Few would think of it', 5: 'Almost nobody goes here' };
 const TIER_COLORS = { 1: 'var(--t1)', 2: 'var(--t2)', 3: 'var(--t3)', 4: 'var(--t4)', 5: 'var(--t5)' };
 
+// Geolinn's own faces, about 170 KB, are registered only once its section is within a screen or so
+// of the viewport: declared in CSS, some browsers fetched them with the page and slowed the hero.
+const GEOLINN_FACES = [
+  ['Fraunces', 'assets/fonts/fraunces.woff2', { weight: '500 800', style: 'normal', display: 'swap' }],
+  ['Fraunces', 'assets/fonts/fraunces-italic.woff2', { weight: '500', style: 'italic', display: 'swap' }],
+  ['DM Sans', 'assets/fonts/dm-sans.woff2', { weight: '400 700', style: 'normal', display: 'swap' }],
+];
+
+function loadGeolinnFaces(section) {
+  if (!('FontFace' in window)) return;
+  new IntersectionObserver((entries, io) => {
+    if (!entries[0].isIntersecting) return;
+    io.disconnect();
+    for (const [family, url, descriptors] of GEOLINN_FACES) {
+      const face = new FontFace(family, `url(${url}) format("woff2")`, descriptors);
+      document.fonts.add(face);
+      face.load().catch(() => {});
+    }
+  }, { rootMargin: '1200px 0px' }).observe(section);
+}
+
 export function setupGeoTry({ motionOK }) {
+  const section = document.querySelector('.geolinn');
+  if (section) loadGeolinnFaces(section);
   const form = document.querySelector('[data-geo-try]');
   if (!form) return;
   form.hidden = false;
